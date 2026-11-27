@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ec">
+  <meta name="description" content="Contact Carrie Larson at Soul Journey Healing about private sessions, spiritual experiences, or the REALity Shift Academy.">
+  <title>Contact Carrie | Soul Journey Healing</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f5ec; color: #18352e; font: 1rem/1.65 "Trebuchet MS", Arial, sans-serif; }
+    header { border-bottom: 1px solid #d9d2be; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 78px; }
+    a { color: inherit; text-underline-offset: 4px; }
+    .brand { font: 1.4rem Georgia, serif; text-decoration: none; }
+    main { display: grid; grid-template-columns: 1fr 1.2fr; align-items: start; gap: clamp(28px, 6vw, 84px); padding-block: clamp(40px, 9vw, 115px); }
+    h1 { margin: 0 0 18px; font: clamp(2.7rem, 6vw, 5rem)/1.05 Georgia, serif; letter-spacing: -.04em; }
+    p { margin: 0 0 18px; color: #49584d; }
+    .social { display: flex; flex-wrap: wrap; gap: 20px; }
+    form { display: grid; gap: 16px; background: #fffdf8; border: 1px solid #d9d2be; padding: clamp(20px, 4vw, 40px); }
+    label { display: grid; gap: 5px; font-weight: bold; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #8c9589; border-radius: 3px; color: #18352e; background: white; }
+    textarea { min-height: 140px; resize: vertical; }
+    small { color: #49584d; }
+    button { justify-self: start; padding: 11px 22px; background: #21473e; border: 1px solid #21473e; border-radius: 3px; color: white; cursor: pointer; font-weight: bold; }
+    button:hover { background: #315a4f; }
+    :focus-visible { outline: 3px solid #927544; outline-offset: 3px; }
+    footer { padding-block: 24px; background: #18352e; color: #f8f5ec; }
+    @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/">Soul Journey Healing</a>
+      <a href="/">Back to home</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section>
+      <h1>Contact Carrie</h1>
+      <p>Have a question about a private session, a spiritual experience, or the REALity Shift Academy? Tell Carrie what you’d like to explore.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/larsoncarrie/">Instagram</a>
+        <a href="https://www.facebook.com/carrielarson78">Facebook</a>
+      </div>
+    </section>
+    <form method="post" action="https://formsubmit.co/ihoquesaif@gmail.com" aria-label="Contact Carrie">
+      <input type="hidden" name="_subject" value="New Soul Journey Healing inquiry">
+      <input type="hidden" name="_template" value="table">
+      <label>Your name
+        <input name="name" autocomplete="name" maxlength="120" required>
+      </label>
+      <label>Your email
+        <input type="email" name="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>What are you interested in?
+        <select name="topic" required>
+          <option value="" selected disabled>Choose a topic</option>
+          <option>Private sessions</option>
+          <option>Oracle and spiritual experiences</option>
+          <option>REALity Shift Academy</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Your message
+        <textarea name="message" maxlength="3000" aria-describedby="message-note" required></textarea>
+      </label>
+      <small id="message-note">Please keep your message general and leave out private health details. FormSubmit processes your message for email delivery.</small>
+      <button type="submit">Send message</button>
+    </form>
+  </main>
+  <footer><div class="wrap">© Soul Journey Healing · Montgomery, Texas</div></footer>
+</body>
+</html>
