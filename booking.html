@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ec">
+  <meta name="description" content="Suggest a date and time for a discovery call with Carrie Larson.">
+  <title>Request a Discovery Call | Soul Journey Healing</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="topbar">SOUL JOURNEY HEALING &nbsp; ✦ &nbsp; A SPACE TO RECONNECT WITH YOURSELF</div><div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="/" aria-label="Soul Journey Healing home"><svg aria-hidden="true" class="mark" viewBox="0 0 50 54" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 20 C6 6 28 0 31 14 C37 -1 54 11 44 27 C36 41 25 43 25 43 C14 36 7 29 12 20Z" stroke="#927544" stroke-width="2.5"/><path d="M23 31C15 23 21 16 27 18C34 20 30 29 25 28C21 28 22 24 25 24" stroke="#927544" stroke-width="2" stroke-linecap="round"/><path d="M25 43C29 49 26 52 23 54" stroke="#927544" stroke-width="2"/></svg><span>Soul Journey Healing<small>Subconscious · Energy · Self-Discovery</small></span></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><a href="/">Home</a><a href="/approach.html">My Approach</a><a href="/sessions.html">Work With Me</a><a href="/academy.html">The Academy</a><a href="/about.html">Meet Carrie</a><a href="/contact.html">Contact</a></div></nav></div>
+
+<main id="main" class="page-section">
+  <div class="section wrap contact-layout">
+    <section>
+      <h1>Request a Discovery Call</h1>
+      <p>Suggest a time to talk with Carrie about what you’re looking for and which experience might suit you.</p>
+      <p id="booking-note">Enter your preferred time and time zone. Carrie will reply by email to confirm a time or suggest another one.</p>
+      <p><a class="text-link" href="/contact.html">Have a general question? Contact Carrie ↗</a></p>
+    </section>
+    <form class="contact-form" method="post" action="https://formsubmit.co/ihoquesaif@gmail.com" aria-label="Discovery call request" aria-describedby="booking-note">
+      <input type="hidden" name="_subject" value="New Soul Journey Healing discovery call request">
+      <input type="hidden" name="_template" value="table">
+      <label>Your name
+        <input name="name" autocomplete="name" maxlength="120" required>
+      </label>
+      <label>Your email
+        <input type="email" name="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>Preferred date and time
+        <input type="datetime-local" name="preferred_time" required>
+      </label>
+      <label>Your time zone
+        <input id="booking-time-zone" name="time_zone" placeholder="e.g. America/Chicago" maxlength="100" required>
+      </label>
+      <label>Alternate date and time (optional, same time zone)
+        <input type="datetime-local" name="alternate_time">
+      </label>
+      <label>What would you like to discuss? (optional)
+        <textarea name="message" maxlength="1500" aria-describedby="privacy-note"></textarea>
+      </label>
+      <small id="privacy-note">Please leave out private health details. FormSubmit processes your request for email delivery.</small>
+      <button class="btn" type="submit">Send scheduling request</button>
+    </form>
+  </div>
+</main>
+<script>
+  const bookingTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (bookingTimeZone) document.getElementById('booking-time-zone').value = bookingTimeZone;
+</script>
+<footer><div class="wrap"><div class="foot"><div><div class="brand"><svg class="mark" viewBox="0 0 50 54" fill="none"><path d="M12 20 C6 6 28 0 31 14 C37 -1 54 11 44 27 C36 41 25 43 25 43 C14 36 7 29 12 20Z" stroke="#cbb37d" stroke-width="2.5"/><path d="M23 31C15 23 21 16 27 18C34 20 30 29 25 28C21 28 22 24 25 24" stroke="#cbb37d" stroke-width="2"/></svg><span>Soul Journey Healing<small>Where You Remember Who You Are</small></span></div><p>A place for personal reflection, spiritual exploration, and community. Montgomery, Texas.</p></div><div class="footlinks"><a href="/sessions.html">Sessions</a><a href="/academy.html">Academy</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.instagram.com/larsoncarrie/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.facebook.com/carrie.larson.259033" target="_blank" rel="noopener noreferrer">Facebook · Carrie Larson ↗</a><a href="https://www.facebook.com/carrielarson78" target="_blank" rel="noopener noreferrer">Facebook · Carrie Lynn ↗</a></div></div><div class="bottom"><span>© Soul Journey Healing</span><span>Spiritual wellness services are not a substitute for licensed medical or mental health care.</span></div></div></footer>
+</body>
+</html>
