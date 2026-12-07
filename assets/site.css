@@ -70,3 +70,68 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .nav .nav-brand { width: 144px; }
   .nav .mobile-toggle { flex: 0 0 auto; }
 }
+
+
+/* Centered Soul Journey header: slightly larger linked logo and balanced navigation. */
+@media (min-width: 951px) {
+  .nav {
+    height: auto;
+    min-height: 142px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding-top: 17px;
+    padding-bottom: 19px;
+  }
+  .nav .nav-brand {
+    display: flex;
+    justify-content: center;
+    width: 200px;
+    flex: 0 0 auto;
+  }
+  .nav .nav-logo { width: 100%; height: auto; }
+  .nav .menu {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(19px, 2.8vw, 37px);
+    font-size: 13px;
+  }
+}
+@media (max-width: 950px) {
+  .nav {
+    position: relative;
+    height: 88px;
+    display: grid;
+    grid-template-columns: 44px minmax(0,1fr) 44px;
+    align-items: center;
+    justify-items: center;
+    gap: 0;
+  }
+  .nav .nav-brand {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(175px, 100%);
+    justify-self: center;
+  }
+  .nav .mobile-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: block;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .nav .menu {
+    top: 100%;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 18px 24px 22px;
+    box-shadow: 0 15px 22px rgba(24,53,46,.09);
+  }
+  .nav .menu a { padding: 10px 8px; }
+}
