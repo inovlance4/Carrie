@@ -55,13 +55,18 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 740px) { .contact-layout { grid-template-columns: 1fr; } .page-section > .faq { padding-top: 65px; } }
 
 .nav .nav-brand {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  width: 168px;
+  min-width: 0;
 }
 .nav .nav-logo {
   display: block;
-  width: auto;
-  height: 47px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
-@media (max-width: 740px) {
-  .nav .nav-logo { height: 40px; }
+.nav .menu a { white-space: nowrap; }
+@media (max-width: 950px) {
+  .nav .nav-brand { width: 144px; }
+  .nav .mobile-toggle { flex: 0 0 auto; }
 }
