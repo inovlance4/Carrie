@@ -73,67 +73,57 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 
 
-/* December 2026 header — one clean responsive layout */
+/* December 2026: brand left aligned to page content, navigation right */
 @media (min-width: 1201px) {
   .nav-shell .nav.wrap {
-    max-width: 1500px;
-    padding-left: 34px;
-    padding-right: 34px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 44px;
+    display: flex;
+    flex-direction: row;
     align-items: center;
-    column-gap: clamp(24px, 2.7vw, 46px);
-    justify-items: stretch;
+    justify-content: space-between;
+    gap: 26px;
     height: auto;
-    min-height: 116px;
-    padding-top: 13px;
-    padding-bottom: 13px;
+    min-height: 111px;
   }
   .nav-shell .nav .nav-brand {
-    grid-column: 2;
-    grid-row: 1;
     width: 250px;
-    min-width: 0;
-    justify-self: center;
+    min-width: 250px;
     margin: 0;
+    flex: 0 0 250px;
     display: flex;
+    justify-content: flex-start;
     align-items: center;
-    justify-content: center;
   }
-  .nav-shell .nav .nav-logo {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .nav-shell .nav .nav-logo { display: block; width: 100%; height: auto; }
   .nav-shell .nav .mobile-toggle { display: none; }
-  .nav-shell .nav .menu { display: contents; }
-  .nav-shell .nav .menu-left,
-  .nav-shell .nav .menu-right {
+  .nav-shell .nav .menu {
     display: flex;
+    width: auto;
+    flex: 0 1 auto;
+    flex-direction: row;
+    justify-content: flex-end;
     align-items: center;
-    gap: clamp(15px, 1.45vw, 25px);
+    gap: clamp(13px, 1.4vw, 22px);
     min-width: 0;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.35;
-    white-space: nowrap;
     letter-spacing: 0;
+    text-align: right;
   }
-  .nav-shell .nav .menu-left {
-    grid-column: 1;
-    grid-row: 1;
+  .nav-shell .nav .menu-left, .nav-shell .nav .menu-right {
+    display: flex;
+    align-items: center;
     justify-content: flex-end;
+    gap: clamp(13px, 1.4vw, 22px);
+    white-space: nowrap;
+    min-width: 0;
   }
-  .nav-shell .nav .menu-right {
-    grid-column: 3;
-    grid-row: 1;
-    justify-content: flex-start;
-  }
-  .nav-shell .nav .menu-left a,
-  .nav-shell .nav .menu-right a {
-    display: inline-block;
-    padding: 10px 0;
+  .nav-shell .nav .menu a {
     flex: 0 0 auto;
+    padding: 10px 0;
   }
 }
 .nav-shell .nav .menu .nav-contact {
@@ -167,38 +157,31 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 }
 @media (max-width: 1200px) {
   .nav-shell .nav.wrap {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    display: flex;
+    flex-direction: row;
     align-items: center;
-    justify-items: center;
-    gap: 0;
+    justify-content: space-between;
+    gap: 18px;
     height: 90px;
     min-height: 90px;
     position: relative;
   }
   .nav-shell .nav .nav-brand {
-    grid-row: 1;
-    grid-column: 2;
-    width: min(200px, 100%);
-    justify-self: center;
+    display: flex;
+    width: 210px;
+    flex: 0 0 210px;
     margin: 0;
+    justify-content: flex-start;
   }
-  .nav-shell .nav .nav-logo {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .nav-shell .nav .nav-logo { display: block; width: 100%; height: auto; }
   .nav-shell .nav .mobile-toggle {
     display: block;
-    grid-row: 1;
-    grid-column: 3;
     position: static;
     transform: none;
-    justify-self: end;
+    margin-left: auto;
     width: 44px;
     height: 44px;
-    min-width: 44px;
-    min-height: 44px;
+    flex: 0 0 44px;
     border: 0;
     background: transparent;
     color: var(--forest);
@@ -245,5 +228,5 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 }
 @media (max-width: 740px) {
   .nav-shell .nav.wrap { height: 82px; min-height: 82px; }
-  .nav-shell .nav .nav-brand { width: min(182px,100%); }
+  .nav-shell .nav .nav-brand { width: 185px; flex-basis: 185px; }
 }
