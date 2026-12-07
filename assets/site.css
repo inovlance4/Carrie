@@ -82,8 +82,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 26px;
+    justify-content: flex-start;
+    gap: 12px;
     height: auto;
     min-height: 111px;
   }
@@ -105,8 +105,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     flex-direction: row;
     justify-content: flex-end;
     align-items: center;
-    gap: clamp(13px, 1.4vw, 22px);
+    gap: clamp(10px, 1vw, 16px);
     min-width: 0;
+    margin-left: 0;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.35;
@@ -117,7 +118,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: clamp(13px, 1.4vw, 22px);
+    gap: clamp(10px, 1vw, 16px);
     white-space: nowrap;
     min-width: 0;
   }
