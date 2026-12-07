@@ -135,3 +135,57 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   }
   .nav .menu a { padding: 10px 8px; }
 }
+
+
+/* December 2026: centered, responsive Soul Journey Healing header */
+@media (min-width: 951px) {
+  .nav-shell .nav {
+    height: auto;
+    min-height: 130px;
+    padding-top: 12px;
+    padding-bottom: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+  }
+  .nav-shell .nav .nav-brand { width: 200px; max-width: 100%; margin: 0 auto; }
+  .nav-shell .nav .menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(16px, 2.5vw, 33px);
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 950px) {
+  .nav-shell .nav {
+    position: relative;
+    height: 84px;
+    justify-content: center;
+    align-items: center;
+  }
+  .nav-shell .nav .nav-brand { width: 172px; margin-inline: auto; }
+  .nav-shell .nav .mobile-toggle {
+    position: absolute;
+    right: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .nav-shell .nav .menu {
+    text-align: center;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 18px 26px;
+  }
+  .nav-shell .nav .menu.open { align-items: center; }
+}
+@media (max-width: 740px) {
+  .nav-shell .nav .mobile-toggle { right: 22px; }
+  .nav-shell .nav .nav-brand { width: 165px; }
+}
