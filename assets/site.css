@@ -56,13 +56,12 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .nav .nav-brand {
   flex: 0 0 auto;
-  width: 228px;
 }
 .nav .nav-logo {
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 47px;
 }
-@media (max-width: 950px) {
-  .nav .nav-brand { width: clamp(172px, 34vw, 208px); }
+@media (max-width: 740px) {
+  .nav .nav-logo { height: 40px; }
 }
