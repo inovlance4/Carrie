@@ -53,5 +53,3 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .menu.open { display: flex; }
 }
 @media (max-width: 740px) { .contact-layout { grid-template-columns: 1fr; } .page-section > .faq { padding-top: 65px; } }
-
-.nav .nav-logo { display: block; width: clamp(145px, 18vw, 220px); height: auto; }
