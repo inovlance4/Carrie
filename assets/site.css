@@ -410,3 +410,15 @@ footer .footer-nav-panel .footer-navigation {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+footer.site-footer {
+  padding-bottom: 0;
+}
+.site-footer .footer-copyright {
+  margin-top: 32px;
+  padding: 16px 24px;
+  background-color: #E8DFC8;
+  color: var(--forest);
+  font: 400 13px/1.5 Arial, sans-serif;
+  text-align: center;
+}
