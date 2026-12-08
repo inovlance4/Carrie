@@ -408,7 +408,8 @@ footer .footer-nav-panel .footer-navigation {
 .footer-social {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px 10px;
+  margin-block: 4px;
 }
 
 footer.site-footer {
