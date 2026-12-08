@@ -323,11 +323,9 @@ footer .footer-logo-link {
 }
 footer .footer-new-logo {
   display: block;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 64px;
-  object-fit: contain;
-  border-radius: 50%;
+  width: 192px;
+  max-width: 100%;
+  height: auto;
 }
 footer .footer-logo-name {
   display: block;
