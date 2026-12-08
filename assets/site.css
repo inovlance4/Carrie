@@ -343,7 +343,7 @@ footer .footer-logo-name small {
 footer .footer-logo-link:hover .footer-logo-name { color: #FBDB83; }
 footer .footer-brand { display: flex; align-items: center; }
 @media (max-width: 740px) {
-  footer .footer-new-logo { width: 54px; height: 54px; flex-basis: 54px; }
+  footer .footer-new-logo { width: 180px; height: auto; }
   footer .footer-logo-name { font-size: 19px; }
 }
 
