@@ -417,8 +417,8 @@ footer.site-footer {
 .site-footer .footer-copyright {
   margin-top: 32px;
   padding: 16px 24px;
-  background-color: #E8DFC8;
-  color: var(--forest);
+  background-color: var(--deep);
+  color: #f4e7c8;
   font: 400 13px/1.5 Arial, sans-serif;
   text-align: center;
 }
