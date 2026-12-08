@@ -348,3 +348,45 @@ footer .footer-brand { display: flex; align-items: center; }
   footer .footer-new-logo { width: 54px; height: 54px; flex-basis: 54px; }
   footer .footer-logo-name { font-size: 19px; }
 }
+
+/* Accessible social icons: Instagram and Carrie Larson Facebook only */
+.social-icon-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 7px !important;
+  border: 1px solid rgba(251,219,131,.42);
+  border-radius: 50%;
+  color: #FBDB83;
+  background: transparent;
+  text-decoration: none !important;
+  flex: 0 0 auto;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.social-icon-link .social-icon {
+  display: block;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+}
+.social-icon-link:hover {
+  color: #073526 !important;
+  background: #FBDB83;
+  border-color: #FBDB83;
+  transform: translateY(-2px);
+}
+.social-icon-link:focus-visible {
+  outline: 3px solid #FBDB83;
+  outline-offset: 3px;
+}
+.contact-social .social-icon-link {
+  color: #073526;
+  border-color: #b89956;
+}
+.contact-social .social-icon-link:hover {
+  color: #073526 !important;
+}
