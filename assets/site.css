@@ -388,3 +388,25 @@ footer .footer-brand { display: flex; align-items: center; }
 .contact-social .social-icon-link:hover {
   color: #073526 !important;
 }
+
+footer .footer-nav-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+footer .footer-nav-panel .footer-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.footer-navigation a {
+  white-space: nowrap;
+}
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
