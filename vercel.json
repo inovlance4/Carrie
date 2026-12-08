@@ -1,0 +1,100 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/approach.html",
+      "destination": "/approach/",
+      "statusCode": 301
+    },
+    {
+      "source": "/approach/index.html",
+      "destination": "/approach/",
+      "statusCode": 301
+    },
+    {
+      "source": "/academy.html",
+      "destination": "/academy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/academy/index.html",
+      "destination": "/academy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sessions.html",
+      "destination": "/sessions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sessions/index.html",
+      "destination": "/sessions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking.html",
+      "destination": "/booking/",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking/index.html",
+      "destination": "/booking/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-resources.html",
+      "destination": "/free-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/free-resources/index.html",
+      "destination": "/free-resources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/index.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy.html",
+      "destination": "/refund-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy/index.html",
+      "destination": "/refund-policy/",
+      "statusCode": 301
+    }
+  ],
+  "trailingSlash": true
+}

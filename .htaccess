@@ -1,0 +1,13 @@
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Redirect explicit HTML requests without redirecting directory index lookups.
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteRule ^(about|approach|academy|sessions|contact|booking|free-resources|privacy-policy|refund-policy)\.html$ /$1/ [R=301,L]
+RewriteRule ^(about|approach|academy|sessions|contact|booking|free-resources|privacy-policy|refund-policy)$ /$1/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+[^?\s]+/index\.html[?\s] [NC]
+RewriteRule ^(about|approach|academy|sessions|contact|booking|free-resources|privacy-policy|refund-policy)/index\.html$ /$1/ [R=301,L]
