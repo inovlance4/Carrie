@@ -307,3 +307,44 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   }
   .nav-shell .nav .menu a[aria-current="page"] { color: #FBDB83; }
 }
+
+
+/* Unified new logo treatment across all footer designs */
+footer .footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  width: fit-content;
+  max-width: 100%;
+  text-decoration: none;
+  color: #f4e7c8;
+  font: 400 22px/1.15 Georgia, "Times New Roman", serif;
+  text-align: left;
+}
+footer .footer-new-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+footer .footer-logo-name {
+  display: block;
+  color: #f4e7c8;
+  font: 400 22px/1.15 Georgia, "Times New Roman", serif;
+}
+footer .footer-logo-name small {
+  display: block;
+  margin-top: 7px;
+  color: #d7c6a2;
+  font: 10px/1.5 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+footer .footer-logo-link:hover .footer-logo-name { color: #FBDB83; }
+footer .footer-brand { display: flex; align-items: center; }
+@media (max-width: 740px) {
+  footer .footer-new-logo { width: 54px; height: 54px; flex-basis: 54px; }
+  footer .footer-logo-name { font-size: 19px; }
+}
