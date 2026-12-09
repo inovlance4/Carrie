@@ -863,3 +863,51 @@ main .about-hero h1 span { color: #79602e; }
   .nav-shell .nav .nav-logo { max-width: 190px; }
   .nav-shell .nav .mobile-toggle { flex-basis: 44px; width: 44px; }
 }
+
+
+/* Privacy choices: accessible, responsive, forest-green and gold consent UI. */
+.sjh-consent-banner[hidden], .sjh-consent-modal[hidden] { display: none !important; }
+.sjh-consent-banner {
+  position: fixed; z-index: 10000; bottom: 18px; left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right)); width: min(100% - 32px, 1120px);
+  margin: 0 auto; background: #FFFFFF; border: 1px solid #D2DCCF; border-top: 4px solid #FBDB83;
+  color: #073526; box-shadow: 0 14px 50px rgba(0,24,13,.23); border-radius: 10px;
+  padding: 22px 25px; display: flex; gap: 26px; align-items: center; justify-content: space-between;
+  font-family: 'DM Sans', Arial, sans-serif; box-sizing: border-box;
+}
+.sjh-consent-copy { flex: 1 1 500px; min-width: 0; }
+.sjh-consent-copy strong { font: 600 21px/1.3 Georgia, serif; color: #073526; display: block; margin-bottom: 7px; }
+.sjh-consent-copy p { margin: 0; color: #42584C; font: 400 14px/1.6 'DM Sans', Arial, sans-serif; }
+.sjh-consent-copy a { text-decoration: underline; text-underline-offset: 3px; color: #073526; font-weight: 700; }
+.sjh-consent-actions, .sjh-consent-dialog-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.sjh-consent-banner button, .sjh-consent-dialog button {
+  font: 600 14px/1.3 'DM Sans', Arial, sans-serif; border: 1px solid #073526;
+  background: #FFFFFF; color: #073526; min-height: 45px; border-radius: 4px; padding: 11px 15px;
+  cursor: pointer; transition: background-color .18s ease, color .18s ease;
+}
+.sjh-consent-banner button:hover, .sjh-consent-dialog button:hover { background: #EDF4EF; }
+.sjh-consent-banner .sjh-consent-primary, .sjh-consent-dialog .sjh-consent-primary { background: #073526; color: #FFFFFF; }
+.sjh-consent-banner .sjh-consent-primary:hover, .sjh-consent-dialog .sjh-consent-primary:hover { background: #285642; }
+.sjh-consent-banner button:focus-visible, .sjh-consent-dialog button:focus-visible,
+.sjh-cookie-settings:focus-visible { outline: 3px solid #E6B842; outline-offset: 3px; }
+.sjh-consent-modal { position: fixed; inset: 0; z-index: 10001; display: grid; place-items: center; padding: 15px; box-sizing: border-box; }
+.sjh-consent-shade { position: absolute; inset: 0; background: rgba(2,18,11,.68); }
+.sjh-consent-dialog { position: relative; width: min(100%, 560px); max-height: 90vh; overflow-y: auto; background: #FFFFFF; padding: clamp(22px, 4vw, 35px); border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.25); color: #073526; }
+.sjh-consent-dialog h2 { font: 500 35px/1.2 Georgia,serif; color: #073526; margin: 0 0 10px; }
+.sjh-consent-dialog > p { font: 400 15px/1.6 'DM Sans',Arial,sans-serif; color: #45584D; margin-bottom: 20px; }
+.sjh-consent-item { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #D9E0D8; padding: 15px 0; color: #33473A; }
+.sjh-consent-item strong { font-size: 16px; color: #073526; font-family: 'DM Sans',Arial,sans-serif; font-weight: 700; }
+.sjh-consent-item span, .sjh-consent-item small { font-size: 13px; line-height: 1.6; color: #44564B; }
+.sjh-consent-check { flex-direction: row; align-items: flex-start; gap: 14px; cursor: pointer; }
+.sjh-consent-check input { width: 20px; height: 20px; accent-color: #073526; flex: 0 0 20px; margin-top: 4px; }
+.sjh-consent-check span { display: flex; flex-direction: column; gap: 4px; }
+.sjh-consent-dialog-actions { margin-top: 17px; justify-content: flex-end; }
+.sjh-consent-open { overflow: hidden; }
+.sjh-cookie-settings { display: block; background: transparent; border: 1px solid rgba(251,219,131,.5); border-radius: 4px; color: #FBDB83; padding: 9px 14px; margin: 20px auto; font: 600 13px/1.4 'DM Sans',Arial,sans-serif; cursor: pointer; }
+.sjh-cookie-settings:hover { background: #164937; }
+@media (max-width: 780px) {
+  .sjh-consent-banner { bottom: 10px; left: 10px; right: 10px; width: calc(100% - 20px); display: block; padding: 18px; }
+  .sjh-consent-copy p { font-size: 13px; }
+  .sjh-consent-actions { margin-top: 15px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sjh-consent-actions .sjh-consent-primary { grid-column: 1 / -1; }
+}
