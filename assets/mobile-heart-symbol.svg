@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140" fill="none" role="img" aria-label="Soul Journey heart and spiral">
+<defs>
+<linearGradient id="gold" x1="2" y1="6" x2="136" y2="131" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9c5a11"/><stop offset=".13" stop-color="#ffe58b"/><stop offset=".29" stop-color="#bf7923"/><stop offset=".46" stop-color="#fff4b0"/><stop offset=".61" stop-color="#cb821d"/><stop offset=".82" stop-color="#ffd876"/><stop offset="1" stop-color="#925012"/>
+</linearGradient>
+</defs>
+<g fill="url(#gold)" stroke="#e9b64b" stroke-width=".35" stroke-linejoin="round">
+<path d="M38 29L33 38L34 52L38 59L66 87L73 100L72 118L63 133L72 124L78 114L81 102L80 94L75 83L44 53L37 40Z"/>
+<path fill-rule="evenodd" d="M136 36L136 23L132 14L124 7L118 5L99 6L83 15L63 8L40 9L21 15L4 25L21 18L36 15L59 15L76 20L69 28L63 39L62 55L68 66L89 84L91 84L115 65L128 52Z M114 12L118 14L125 23L125 41L117 55L102 70L91 79L89 79L75 66L70 59L66 49L67 39L76 24L79 21L83 23L95 35L97 41L96 49L92 54L88 56L84 56L78 52L76 44L80 38L87 37L90 40L90 44L87 47L83 45L83 42L85 41L82 42L81 46L84 49L89 48L92 44L91 38L86 35L80 36L76 39L73 49L75 54L81 59L90 59L94 57L101 48L102 37L95 24L86 16L97 11Z"/>
+</g></svg>
