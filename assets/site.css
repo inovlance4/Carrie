@@ -454,7 +454,7 @@ footer .footer-navigation a, footer .footer-policy-links a { font-size: 14px; li
 footer .footer-copyright, .site-footer .footer-copyright { font-size: 13px; }
 footer p { font-size: 14px; line-height: 1.75; }
 /* Subpages use a mix of scoped typography; fix exceptionally small copy. */
-.about-design .about-eyebrow,
+main .about-eyebrow,
 .approach-design .approach-eyebrow,
 .sessions-design .sessions-eyebrow,
 .academy-design .academy-eyebrow {
@@ -462,7 +462,7 @@ footer p { font-size: 14px; line-height: 1.75; }
   line-height: 1.6;
   letter-spacing: .13em;
 }
-.about-design .divider-band,
+main .divider-band,
 .approach-design .keyline,
 .sessions-design .sessions-reassurance .sessions-shell,
 .academy-design .academy-microstrip {
@@ -470,8 +470,8 @@ footer p { font-size: 14px; line-height: 1.75; }
   line-height: 1.65;
   letter-spacing: .12em;
 }
-.about-design .value p,
-.about-design .method span,
+main .value p,
+main .method span,
 .approach-design .flow-card p,
 .approach-design .value p,
 .sessions-design .sessions-service-card p,
@@ -499,14 +499,14 @@ footer p { font-size: 14px; line-height: 1.75; }
 .sessions-design .sessions-subtle-link,
 .sessions-design .sessions-academy-strip a,
 .academy-design .academy-service a,
-.about-design .button,
+main .button,
 .approach-design .approach-btn,
 .sessions-design .sessions-button,
 .academy-design .academy-button {
   font-size: 14px;
   line-height: 1.5;
 }
-.about-design .footer-main p,
+.footer-main p,
 .approach-design .footer p,
 .sessions-design .sessions-footer p,
 .academy-design .academy-footer p,
@@ -514,11 +514,11 @@ footer.site-footer p {
   font-size: 14px;
   line-height: 1.75;
 }
-.about-design .footer-links,
+.footer-links,
 .approach-design .footer nav,
 .sessions-design .sessions-foot-links,
 .academy-design .academy-footerlinks,
-.about-design .footer-bottom,
+.footer-bottom,
 .approach-design .footerbottom,
 .sessions-design .sessions-foot-bottom,
 .academy-design .academy-footnote {
@@ -526,7 +526,7 @@ footer.site-footer p {
   line-height: 1.65;
 }
 /* Ensure gold text is readable on pure-white sections. Gold remains bright on deep green. */
-.about-design .about-hero h1 span { color: #79602e; }
+main .about-hero h1 span { color: #79602e; }
 .approach-design .approach-hero-copy h1 em,
 .approach-design .statement h2 em { color: #755a28; }
 .sessions-design .sessions-hero h1 em,
@@ -537,13 +537,13 @@ footer.site-footer p {
   main h1, main h2, main h3 { letter-spacing: -.025em; }
   .wrap { padding-left: 20px; padding-right: 20px; }
   .smallcap, .eyebrow { letter-spacing: .09em; }
-  .about-design .about-eyebrow,
+  main .about-eyebrow,
   .approach-design .approach-eyebrow,
   .sessions-design .sessions-eyebrow,
   .academy-design .academy-eyebrow { letter-spacing: .09em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-design .fade,
+  main .fade,
   .approach-design .approach-reveal,
   .sessions-design .sessions-reveal,
   .academy-design .academy-reveal {
