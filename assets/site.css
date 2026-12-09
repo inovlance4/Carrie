@@ -911,3 +911,10 @@ main .about-hero h1 span { color: #79602e; }
   .sjh-consent-actions { margin-top: 15px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .sjh-consent-actions .sjh-consent-primary { grid-column: 1 / -1; }
 }
+
+
+/* Separate, voluntary email promotions consent */
+.contact-form .marketing-email-optin { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; font-size: 14px; line-height: 1.65; }
+.contact-form .marketing-email-optin input[type="checkbox"] { width: 20px; height: 20px; min-width: 20px; accent-color: #073526; margin: 4px 0 0; }
+.contact-form .marketing-email-optin span { display: block; }
+.contact-form .marketing-email-optin a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
