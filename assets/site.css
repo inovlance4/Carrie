@@ -604,3 +604,29 @@ main .about-hero h1 span { color: #79602e; }
 .sessions-hero-curl, .sessions-mini-arrow, .sessions-orb-center {
   display: none !important;
 }
+
+
+/* Cal.com booking page: clean, accessible inline calendar */
+.booking-page { background: #FFFFFF; color: #073526; padding: 0 0 90px; }
+.booking-intro { text-align: center; padding-top: 88px; padding-bottom: 30px; }
+.booking-intro .smallcap { color: #80642F; }
+.booking-intro h1 { max-width: 900px; margin: 20px auto; font-size: clamp(2.8rem, 5.8vw, 5rem); line-height: 1.12; }
+.booking-lead { max-width: 680px; margin: 0 auto 16px; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.75; color: #364C40; }
+.booking-note { max-width: 650px; margin: 0 auto; color: #4A6254; font-size: 15px; line-height: 1.75; }
+.booking-calendar { max-width: 1140px; }
+.booking-calendar-frame { min-height: 365px; border: 1px solid #DDD8C9; background: #FFFFFF; border-radius: 10px; padding: 18px; }
+#cal-booking-inline { display: none; width: 100%; min-height: 680px; overflow: visible; }
+.booking-calendar-pending { min-height: 325px; padding: 40px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; text-align: center; }
+.booking-calendar-pending[hidden] { display: none !important; }
+.booking-calendar-pending h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0; }
+.booking-calendar-pending p { margin: 0 0 8px; color: #46584C; max-width: 500px; }
+.booking-help { margin: 22px auto 0; text-align: center; color: #46584C; font-size: 15px; }
+.booking-help a { color: #073526; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.booking-help a:hover { color: #80642F; }
+@media (max-width: 740px) {
+  .booking-page { padding-bottom: 55px; }
+  .booking-intro { padding-top: 58px; padding-bottom: 25px; }
+  .booking-calendar-frame { padding: 8px; }
+  #cal-booking-inline { min-height: 690px; }
+  .booking-calendar-pending { padding: 40px 16px; }
+}
