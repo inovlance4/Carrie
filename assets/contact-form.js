@@ -47,7 +47,7 @@
     } catch (error) {
       var explanation = error.name === "AbortError"
         ? "The request timed out. Please check your connection and try again."
-        : "Your message could not be confirmed. Please try again, or email Carrie directly at souljourneywithcarrie@gmail.com.";
+        : "Your message could not be confirmed. Please try again, or email Carrie directly at hello@souljourneywithcarrie.com.";
       show(explanation, "error");
     } finally {
       clearTimeout(timer);
