@@ -84,9 +84,24 @@ curl_setopt_array($request, [
 ]);
 $body = curl_exec($request);
 $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+$transportError = curl_errno($request);
 curl_close($request);
 $result = is_string($body) ? json_decode($body, true) : null;
 if ($status !== 201 || empty($result['messageId'])) {
-    respond(502, 'We couldn’t send the guide right now. Please try again later.');
+    $providerMessage = is_string($result['message'] ?? null) ? $result['message'] : '';
+    $reason = 'provider-error';
+    if ($transportError || $status === 0) {
+        $reason = 'connection';
+    } elseif (preg_match('/(unrecognized|unauthori[sz]ed|unknown|unlisted|blocked)\s+ip|ip address.{0,80}(?:authori[sz]|allowlist|whitelist)/i', $providerMessage)) {
+        $reason = 'server-ip';
+    } elseif ($status === 401 || $status === 403) {
+        $reason = 'key-access';
+    } elseif ($status === 429) {
+        $reason = 'sending-limit';
+    } elseif ($status === 400 || $status === 404 || $status === 422) {
+        $reason = 'template-or-sender';
+    }
+    error_log('Free guide email failed: ' . $reason . ', HTTP ' . $status . ', cURL ' . $transportError);
+    respond(502, 'We couldn’t send the guide right now. Please try again later. Reference: ' . $reason . '.');
 }
 respond(200, 'Thanks! Check your inbox for your free guide.');
