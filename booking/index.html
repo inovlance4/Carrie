@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#f8f5ec">
   <meta name="description" content="Book a complimentary 20-minute Soul Connection Call with Carrie Larson at Soul Journey Healing.">
   <title>The Soul Connection Call | Soul Journey Healing</title>
-  <link rel="stylesheet" href="/assets/site.css?v=cal-booking-20261209">
+  <link rel="stylesheet" href="/assets/site.css?v=cal-embedded-live-20261209">
   <script src="/assets/site.js" defer></script>
   <link rel="canonical" href="https://souljourneywithcarrie.com/booking/">
 </head>
@@ -35,97 +35,53 @@
   <section class="booking-calendar wrap" aria-label="Book a Soul Connection Call">
     <div class="booking-calendar-frame" id="cal-booking-region">
       <div id="cal-booking-inline" aria-label="Cal.com appointment scheduler"></div>
-      <div class="booking-calendar-pending" id="cal-booking-pending">
-        <h2>Online scheduling is being connected</h2>
-        <p>Carrie's calendar will appear here once her Soul Connection Call link is connected.</p>
-        <a class="btn" href="/contact/">Contact Carrie</a>
       </div>
-    </div>
-    <p class="booking-help"><a id="cal-direct-booking-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open booking calendar directly on Cal.com</a></p>
+    <p class="booking-help"><a id="cal-direct-booking-link" href="https://cal.com/soul-journey-with-carrie/discovery-call" target="_blank" rel="noopener noreferrer">Open booking calendar directly on Cal.com</a></p>
     <p class="booking-help">Have a question before booking? <a href="/contact/">Get in touch with Carrie</a>.</p>
   </section>
 </main>
 <script>
-/*
- * To enable the official Cal.com inline calendar, insert Carrie's actual
- * public event URL below (e.g. https://cal.com/username/event-slug).
- * The previous manual booking form has been intentionally removed.
- */
-(function () {
-  const CAL_EVENT_URL = "";
-  const url = CAL_EVENT_URL.trim();
-  if (!/^https:\/\/cal\.com\/[^/?#]+\/[^/?#]+(?:[/?#]|$)/i.test(url)) return;
-  const calLink = new URL(url).pathname.split("/").filter(Boolean).join("/");
-  const pending = document.getElementById("cal-booking-pending");
-  const calendar = document.getElementById("cal-booking-inline");
-  const directLink = document.getElementById("cal-direct-booking-link");
-  if (!calendar) return;
-  // Keep a direct link available if a browser blocks the third-party embed.
-  if (directLink) {
-    directLink.href = url;
-    directLink.hidden = false;
-  }
-  calendar.style.display = "block";
-  if (pending) pending.hidden = true;
-  const fallback = document.createElement("p");
-  fallback.className = "booking-widget-fallback";
-  fallback.textContent = "If the calendar does not appear, use the direct booking link below.";
-  fallback.hidden = true;
-  calendar.insertAdjacentElement("afterend", fallback);
-  let loaded = false;
-  const checkEmbed = () => {
-    if (calendar.querySelector("iframe")) {
-      loaded = true;
-      fallback.hidden = true;
-      observer.disconnect();
+/* Official Cal.com inline embed for Carrie's Soul Connection Call.
+   Source: Cal.com event embed, supplied by the event owner. */
+(function (C, A, L) {
+  let p = function (a, ar) { a.q.push(ar); };
+  let d = C.document;
+  C.Cal = C.Cal || function () {
+    let cal = C.Cal; let ar = arguments;
+    if (!cal.loaded) {
+      cal.ns = {}; cal.q = cal.q || [];
+      d.head.appendChild(d.createElement("script")).src = A;
+      cal.loaded = true;
     }
+    if (ar[0] === L) {
+      const api = function () { p(api, arguments); };
+      const namespace = ar[1]; api.q = api.q || [];
+      if (typeof namespace === "string") {
+        cal.ns[namespace] = cal.ns[namespace] || api;
+        p(cal.ns[namespace], ar);
+        p(cal, ["initNamespace", namespace]);
+      } else p(cal, ar);
+      return;
+    }
+    p(cal, ar);
   };
-  const observer = new MutationObserver(checkEmbed);
-  observer.observe(calendar, { childList: true, subtree: true });
-  window.setTimeout(() => {
-    checkEmbed();
-    if (!loaded) fallback.hidden = false;
-    observer.disconnect();
-  }, 10000);
-  (function (C, A, L) {
-    const p = function (a, ar) { a.q.push(ar); };
-    const d = C.document;
-    C.Cal = C.Cal || function () {
-      const cal = C.Cal;
-      const ar = arguments;
-      if (!cal.loaded) {
-        cal.ns = {};
-        cal.q = cal.q || [];
-        d.head.appendChild(d.createElement("script")).src = A;
-        cal.loaded = true;
-      }
-      if (ar[0] === L) {
-        const api = function () { p(api, arguments); };
-        const namespace = ar[1];
-        api.q = api.q || [];
-        if (typeof namespace === "string") {
-          cal.ns[namespace] = cal.ns[namespace] || api;
-          p(cal, ["initNamespace", namespace]);
-        } else {
-          p(cal, ar);
-        }
-        return;
-      }
-      p(cal, ar);
-    };
-  })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", "soul-connection", { origin: "https://app.cal.com" });
-  Cal.ns["soul-connection"]("inline", {
-    elementOrSelector: "#cal-booking-inline",
-    calLink: calLink,
-    config: { layout: "month_view" }
-  });
-  Cal.ns["soul-connection"]("ui", {
-    styles: { branding: { brandColor: "#073526" } },
-    hideEventTypeDetails: false,
-    layout: "month_view"
-  });
-})();
+})(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "discovery-call", { origin: "https://app.cal.com" });
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+Cal.ns["discovery-call"]("inline", {
+  elementOrSelector: "#cal-booking-inline",
+  config: { layout: "month_view", useSlotsViewOnSmallScreen: true },
+  calLink: "soul-journey-with-carrie/discovery-call"
+});
+Cal.ns["discovery-call"]("ui", {
+  cssVarsPerTheme: {
+    light: { "cal-brand": "#073526" },
+    dark: { "cal-brand": "#FBDB83" }
+  },
+  hideEventTypeDetails: false,
+  layout: "month_view"
+});
 </script>
 <footer class="site-footer"><div class="wrap"><div class="foot"><div><div class="brand footer-brand"><a class="footer-logo-link" href="/" aria-label="Soul Journey Healing home"><img class="footer-new-logo" src="/assets/soul-journey-logo.webp" alt="" width="192" height="62"></a></div><p>A place for personal reflection, spiritual exploration, and community. Montgomery, Texas.</p></div><div class="footer-nav-panel">
   <nav class="footer-navigation" aria-label="Footer navigation">
