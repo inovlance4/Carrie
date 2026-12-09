@@ -689,3 +689,97 @@ main .about-hero h1 span { color: #79602e; }
     object-fit: contain;
   }
 }
+
+
+/* Centered editorial header inspired by the supplied reference.
+   Three links on each side of the centered wordmark; mobile remains compact. */
+@media (min-width: 1201px) {
+  .nav-shell .nav.wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(20px, 2.1vw, 34px);
+    max-width: 1440px;
+    min-height: 146px;
+    height: auto;
+    padding: 26px 48px;
+    margin-inline: auto;
+    justify-content: normal;
+  }
+  .nav-shell .nav .nav-brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 300px;
+    min-width: 0;
+    max-width: 100%;
+    flex: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-shell .nav .nav-logo {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    object-fit: contain;
+  }
+  .nav-shell .nav .menu {
+    display: contents;
+  }
+  .nav-shell .nav .menu-left,
+  .nav-shell .nav .menu-right {
+    display: flex;
+    grid-row: 1;
+    align-items: center;
+    gap: clamp(15px, 1.5vw, 27px);
+    white-space: nowrap;
+    min-width: 0;
+    margin: 0;
+    flex: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .005em;
+  }
+  .nav-shell .nav .menu-left {
+    grid-column: 1;
+    justify-content: flex-end;
+  }
+  .nav-shell .nav .menu-right {
+    grid-column: 3;
+    justify-content: flex-start;
+  }
+  .nav-shell .nav .menu a,
+  .nav-shell .nav .menu .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 44px;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .nav-shell .nav .mobile-toggle { display: none; }
+}
+@media (min-width: 1201px) and (max-width: 1360px) {
+  .nav-shell .nav.wrap {
+    grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr);
+    column-gap: 17px;
+    padding-inline: 27px;
+    min-height: 128px;
+    padding-block: 20px;
+  }
+  .nav-shell .nav .nav-brand { width: 260px; }
+  .nav-shell .nav .nav-logo { max-width: 260px; }
+  .nav-shell .nav .menu-left,
+  .nav-shell .nav .menu-right { gap: 13px; }
+  .nav-shell .nav .menu a,
+  .nav-shell .nav .menu .nav-contact { font-size: 13px; }
+}
