@@ -53,7 +53,7 @@ $log = is_array($log) ? array_values(array_filter($log, static function ($item) 
 $recipient = hash_hmac('sha256', strtolower($email), $key);
 $ip = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', $key);
 $recipientCount = count(array_filter($log, static function ($item) use ($recipient) {
-    return $item['recipient'] === $recipient;
+    return isset($item['request_id']) && ($item['recipient'] ?? null) === $recipient;
 }));
 $ipCount = count(array_filter($log, static function ($item) use ($ip) {
     return $item['ip'] === $ip;
@@ -62,7 +62,8 @@ if ($recipientCount >= 2 || $ipCount >= 8 || count($log) >= 50) {
     fclose($limits);
     respond(429, 'Too many guide requests. Please check your inbox or try again later.');
 }
-$log[] = ['time' => $now, 'recipient' => $recipient, 'ip' => $ip];
+$requestId = bin2hex(random_bytes(12));
+$log[] = ['request_id' => $requestId, 'time' => $now, 'recipient' => $recipient, 'ip' => $ip];
 rewind($limits);
 ftruncate($limits, 0);
 fwrite($limits, json_encode($log));
@@ -88,6 +89,28 @@ $transportError = curl_errno($request);
 curl_close($request);
 $result = is_string($body) ? json_decode($body, true) : null;
 if ($status !== 201 || empty($result['messageId'])) {
+    // A definitive rejection did not send mail. Keep the IP and global caps.
+    if ($status >= 400 && $status < 500) {
+        $limits = fopen($private . '/carrie-guide-rate.json', 'c+');
+        if ($limits && flock($limits, LOCK_EX)) {
+            $entries = json_decode((string) stream_get_contents($limits), true);
+            if (is_array($entries)) {
+                foreach ($entries as &$entry) {
+                    if (($entry['request_id'] ?? null) === $requestId) {
+                        unset($entry['recipient']);
+                        break;
+                    }
+                }
+                unset($entry);
+                rewind($limits);
+                ftruncate($limits, 0);
+                fwrite($limits, json_encode($entries));
+            }
+        }
+        if ($limits) {
+            fclose($limits);
+        }
+    }
     $providerMessage = is_string($result['message'] ?? null) ? $result['message'] : '';
     $reason = 'provider-error';
     if ($transportError || $status === 0) {
