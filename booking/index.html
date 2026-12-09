@@ -55,7 +55,7 @@
   const CAL_EVENT_URL = "";
   const url = CAL_EVENT_URL.trim();
   if (!/^https:\/\/cal\.com\/[^/?#]+\/[^/?#]+(?:[/?#]|$)/i.test(url)) return;
-  const calLink = new URL(url).pathname.replace(/^\\/+|\\/+$/g, "");
+  const calLink = new URL(url).pathname.split("/").filter(Boolean).join("/");
   const pending = document.getElementById("cal-booking-pending");
   const calendar = document.getElementById("cal-booking-inline");
   const directLink = document.getElementById("cal-direct-booking-link");
