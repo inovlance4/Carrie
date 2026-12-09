@@ -918,3 +918,6 @@ main .about-hero h1 span { color: #79602e; }
 .contact-form .marketing-email-optin input[type="checkbox"] { width: 20px; height: 20px; min-width: 20px; accent-color: #073526; margin: 4px 0 0; }
 .contact-form .marketing-email-optin span { display: block; }
 .contact-form .marketing-email-optin a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+/* Hidden anti-spam honeypot, not part of the visible form */
+.contact-form .form-honeypot { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
