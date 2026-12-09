@@ -921,3 +921,12 @@ main .about-hero h1 span { color: #79602e; }
 
 /* Hidden anti-spam honeypot, not part of the visible form */
 .contact-form .form-honeypot { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; }
+
+
+/* AJAX contact form status and submit feedback */
+.contact-form .contact-submit-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.contact-form .contact-submit-actions .btn:disabled { opacity: .62; cursor: wait; }
+.contact-form .contact-form-status { margin: 0; color: #415548; font-size: 14px; font-weight: 500; line-height: 1.55; }
+.contact-form .contact-form-status:empty { display: none; }
+.contact-form .contact-form-status.is-success { color: #145934; }
+.contact-form .contact-form-status.is-error { color: #A02D20; }
