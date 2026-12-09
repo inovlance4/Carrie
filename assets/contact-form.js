@@ -1,4 +1,4 @@
-/* Progressive enhancement for Carrie contact form using FormSubmit's official AJAX endpoint. */
+/* Progressive enhancement for Carrie contact form with direct mailbox delivery. */
 (function () {
   "use strict";
   var form = document.getElementById("carrie-contact-form");
@@ -43,7 +43,7 @@
         throw new Error(details || "Submission could not be confirmed.");
       }
       form.reset();
-      show("Thank you! Your message was submitted successfully. Carrie will receive it after her FormSubmit address has been activated.", "success");
+      show("Thank you! Your message was submitted successfully. Carrie will get back to you at the email address you provided.", "success");
     } catch (error) {
       var explanation = error.name === "AbortError"
         ? "The request timed out. Please check your connection and try again."
