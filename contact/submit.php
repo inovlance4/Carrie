@@ -13,14 +13,19 @@ function respond(int $status, string $message): void
 
 function postForm(string $url, array $fields, bool $json = false): ?array
 {
+    $headers = ['Accept: application/json', 'Content-Type: ' . ($json ? 'application/json' : 'application/x-www-form-urlencoded')];
+    if ($json) {
+        $headers[] = 'Origin: https://souljourneywithcarrie.com';
+        $headers[] = 'Referer: https://souljourneywithcarrie.com/contact/';
+    }
     $request = curl_init($url);
     curl_setopt_array($request, [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => $json ? json_encode($fields) : http_build_query($fields),
-        CURLOPT_HTTPHEADER => ['Accept: application/json', 'Content-Type: ' . ($json ? 'application/json' : 'application/x-www-form-urlencoded')],
+        CURLOPT_HTTPHEADER => $headers,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_TIMEOUT => 8,
+        CURLOPT_TIMEOUT => $json ? 14 : 5,
     ]);
     $body = curl_exec($request);
     $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
