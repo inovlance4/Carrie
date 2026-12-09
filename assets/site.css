@@ -552,3 +552,54 @@ main .about-hero h1 span { color: #79602e; }
     transition: none !important;
   }
 }
+
+
+/* 2026-12-09: static, understated CTAs; no decorative arrow or motion effects */
+:is(.btn,.button,.approach-btn,.sessions-button,.academy-button,.text-link,.sessions-subtle-link,.sessions-card-link,.footer-navigation a) {
+  transform: none !important;
+  animation: none !important;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease !important;
+}
+:is(.btn,.button,.approach-btn,.sessions-button,.academy-button,.text-link,.sessions-subtle-link,.sessions-card-link,.footer-navigation a):hover,
+:is(.btn,.button,.approach-btn,.sessions-button,.academy-button,.text-link,.sessions-subtle-link,.sessions-card-link,.footer-navigation a):focus-visible {
+  transform: none !important;
+  animation: none !important;
+}
+:is(.btn,.button,.approach-btn,.sessions-button,.academy-button):hover {
+  background-color: #285642 !important;
+  border-color: #FBDB83 !important;
+  color: #FFFFFF !important;
+}
+:is(.btn.alt,.btn.light,.button-outline,.approach-btn.outline,.sessions-button.sessions-outline,.academy-button.academy-outline):hover {
+  background-color: #FDF4DA !important;
+  border-color: #D7B96B !important;
+  color: #073526 !important;
+}
+.cta-block .button:hover,
+.academy-button.academy-light:hover {
+  background-color: #FFE9AD !important;
+  border-color: #FBDB83 !important;
+  color: #073526 !important;
+}
+:is(.text-link,.sessions-subtle-link,.sessions-card-link):hover {
+  color: #8B6425 !important;
+}
+:is(.btn,.button,.approach-btn,.sessions-button,.academy-button,.text-link,.sessions-subtle-link):focus-visible {
+  outline: 3px solid #D7B96B !important;
+  outline-offset: 3px;
+}
+:is(.path-card,.sessions-service-card) {
+  transition: border-color .18s ease, background-color .18s ease !important;
+}
+:is(.path-card,.sessions-service-card):hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: #D7B96B !important;
+  background-color: #FCFAF3 !important;
+}
+.path-card::after { content: none !important; }
+.sessions-statement::after, .academy-darkband::after { content: none !important; }
+.sessions-card-icon, .academy-offer-icon, .sessions-guide-dot,
+.sessions-hero-curl, .sessions-mini-arrow, .sessions-orb-center {
+  display: none !important;
+}
