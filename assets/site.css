@@ -783,3 +783,83 @@ main .about-hero h1 span { color: #79602e; }
   .nav-shell .nav .menu a,
   .nav-shell .nav .menu .nav-contact { font-size: 13px; }
 }
+
+
+/* December 9: mobile editorial header based on supplied reference.
+   Full desktop wordmark at left, three-line menu at right. */
+@media (max-width: 740px) {
+  .nav-shell .nav.wrap {
+    display: flex;
+    width: 100%;
+    min-height: 116px;
+    height: 116px;
+    padding: 18px 25px;
+    margin: 0 auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+  }
+  .nav-shell .nav .nav-brand {
+    display: flex;
+    flex: 0 1 228px;
+    width: min(62vw, 228px);
+    max-width: 228px;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .nav-shell .nav .nav-logo {
+    display: block !important;
+    width: 100%;
+    max-width: 228px;
+    height: auto;
+    object-fit: contain;
+  }
+  .nav-shell .nav .nav-mobile-logo {
+    display: none !important;
+  }
+  .nav-shell .nav .mobile-toggle {
+    display: flex;
+    position: relative;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-shell .nav .mobile-toggle::before {
+    content: "";
+    display: block;
+    width: 29px;
+    height: 2px;
+    background: #FFFFFF;
+    box-shadow: 0 -10px 0 #FFFFFF, 0 10px 0 #FFFFFF;
+    transition: background-color .18s ease;
+  }
+  .nav-shell .nav .mobile-toggle:focus-visible {
+    outline: 2px solid #FBDB83;
+    outline-offset: 2px;
+  }
+  .nav-shell .nav .menu {
+    top: 100%;
+    background: #073526;
+    border-top: 1px solid rgba(251,219,131,.3);
+  }
+}
+@media (max-width: 370px) {
+  .nav-shell .nav.wrap { min-height: 100px; height: 100px; padding-inline: 18px; }
+  .nav-shell .nav .nav-brand { width: min(63vw, 190px); flex-basis: 190px; }
+  .nav-shell .nav .nav-logo { max-width: 190px; }
+  .nav-shell .nav .mobile-toggle { flex-basis: 44px; width: 44px; }
+}
