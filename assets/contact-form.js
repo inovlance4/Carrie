@@ -1,4 +1,4 @@
-/* Progressive enhancement for Carrie contact form using FormSubmit's official AJAX endpoint. */
+/* Progressive enhancement for Carrie contact form with server-side reCAPTCHA verification. */
 (function () {
   "use strict";
   var form = document.getElementById("carrie-contact-form");
@@ -17,6 +17,10 @@
     event.preventDefault();
     if (busy) return;
     if (!form.reportValidity()) return;
+    if (!window.grecaptcha || !window.grecaptcha.getResponse()) {
+      show("Please complete the reCAPTCHA checkbox before sending.", "error");
+      return;
+    }
     busy = true;
     button.disabled = true;
     button.textContent = "Sending…";
@@ -48,8 +52,9 @@
       var explanation = error.name === "AbortError"
         ? "The request timed out. Please check your connection and try again."
         : "Your message could not be confirmed. Please try again, or email Carrie directly at souljourneywithcarrie@gmail.com.";
-      show(explanation, "error");
+      show(error.message === "captcha_failed" ? "Please complete a new reCAPTCHA check and try again." : explanation, "error");
     } finally {
+      if (window.grecaptcha) window.grecaptcha.reset();
       clearTimeout(timer);
       busy = false;
       button.disabled = false;

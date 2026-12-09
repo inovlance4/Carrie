@@ -12,7 +12,8 @@
   <title>Contact Carrie | Soul Journey Healing</title>
   <link rel="stylesheet" href="/assets/site.css?v=contact-ajax-20261209">
   <script src="/assets/site.js" defer></script>
-  <script src="/assets/contact-form.js?v=2" defer></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="/assets/contact-form.js?v=3" defer></script>
   <link rel="canonical" href="https://souljourneywithcarrie.com/contact/">
 </head>
 <body>
@@ -25,11 +26,11 @@
       <p>Have a question about a private session, a spiritual experience, or the REALity Shift Academy? Tell Carrie what you’d like to explore.</p>
       <div class="contact-social"><a class="social-icon-link" href="https://www.instagram.com/larsoncarrie/" target="_blank" rel="noopener noreferrer" aria-label="Carrie on Instagram" title="Instagram"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a><a class="social-icon-link" href="https://www.facebook.com/carrie.larson.259033" target="_blank" rel="noopener noreferrer" aria-label="Carrie Larson on Facebook" title="Facebook"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.65 21.5v-8.52h2.9l.44-3.36h-3.34V7.48c0-.97.27-1.64 1.67-1.64h1.78V2.83c-.31-.04-1.37-.13-2.61-.13-2.6 0-4.38 1.58-4.38 4.49v2.43H7.18v3.36h2.93v8.52h3.54Z"/></svg></a></div>
     </section>
-    <form class="contact-form" method="post" action="https://formsubmit.co/ajax/souljourneywithcarrie@gmail.com" aria-label="Contact Carrie" id="carrie-contact-form">
-      <input type="hidden" name="_subject" value="New Soul Journey Healing inquiry">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="true">
-      <input type="hidden" name="_url" value="https://souljourneywithcarrie.com/contact/">
+    <form class="contact-form" method="post" action="/contact/submit.php" aria-label="Contact Carrie" id="carrie-contact-form">
+
+
+
+
       <label>Your name
         <input name="name" autocomplete="name" maxlength="120" required>
       </label>
@@ -54,6 +55,8 @@
         <span>I'd also like to receive occasional emails from Soul Journey Healing about resources, services, and offers. This is optional, and I can unsubscribe at any time. See the <a href="/privacy-policy/">Privacy Policy</a> and <a href="/cookie-policy/">Cookie Policy</a>.</span>
       </label>
       <small>Submitting this form does not automatically subscribe you to a mailing list. Carrie will use this choice when deciding whether to send promotional messages.</small>
+      <div class="g-recaptcha" data-sitekey="6LfnRkMuAAAAAFNyCOqgtOuOp0Jzl6LLwoKleBZY"></div>
+      <noscript>Please enable JavaScript to complete reCAPTCHA, or email Carrie directly.</noscript>
       <div class="contact-submit-actions"><button class="btn" type="submit">Send message</button><p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
     </form>
   </div>
