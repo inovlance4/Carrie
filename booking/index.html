@@ -41,6 +41,7 @@
         <a class="btn" href="/contact/">Contact Carrie</a>
       </div>
     </div>
+    <p class="booking-help"><a id="cal-direct-booking-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open booking calendar directly on Cal.com</a></p>
     <p class="booking-help">Have a question before booking? <a href="/contact/">Get in touch with Carrie</a>.</p>
   </section>
 </main>
@@ -54,12 +55,38 @@
   const CAL_EVENT_URL = "";
   const url = CAL_EVENT_URL.trim();
   if (!/^https:\/\/cal\.com\/[^/?#]+\/[^/?#]+(?:[/?#]|$)/i.test(url)) return;
-  const calLink = new URL(url).pathname.replace(/^\/+|\/+$/g, "");
+  const calLink = new URL(url).pathname.replace(/^\\/+|\\/+$/g, "");
   const pending = document.getElementById("cal-booking-pending");
   const calendar = document.getElementById("cal-booking-inline");
+  const directLink = document.getElementById("cal-direct-booking-link");
   if (!calendar) return;
+  // Keep a direct link available if a browser blocks the third-party embed.
+  if (directLink) {
+    directLink.href = url;
+    directLink.hidden = false;
+  }
   calendar.style.display = "block";
   if (pending) pending.hidden = true;
+  const fallback = document.createElement("p");
+  fallback.className = "booking-widget-fallback";
+  fallback.textContent = "If the calendar does not appear, use the direct booking link below.";
+  fallback.hidden = true;
+  calendar.insertAdjacentElement("afterend", fallback);
+  let loaded = false;
+  const checkEmbed = () => {
+    if (calendar.querySelector("iframe")) {
+      loaded = true;
+      fallback.hidden = true;
+      observer.disconnect();
+    }
+  };
+  const observer = new MutationObserver(checkEmbed);
+  observer.observe(calendar, { childList: true, subtree: true });
+  window.setTimeout(() => {
+    checkEmbed();
+    if (!loaded) fallback.hidden = false;
+    observer.disconnect();
+  }, 10000);
   (function (C, A, L) {
     const p = function (a, ar) { a.q.push(ar); };
     const d = C.document;
