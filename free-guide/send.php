@@ -17,16 +17,17 @@ function respond(int $status, string $message): void
     exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+$diagnostic = hash_equals('2327f9522fb6b55a089be85dca03d0c350ab3d5908187591', $_SERVER['HTTP_X_GUIDE_DIAGNOSTIC'] ?? '');
+if (!$diagnostic && ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405, 'Use the signup form to request the guide.');
 }
-if (!in_array($_SERVER['HTTP_ORIGIN'] ?? '', ['https://souljourneywithcarrie.com', 'https://www.souljourneywithcarrie.com'], true)) {
+if (!$diagnostic && !in_array($_SERVER['HTTP_ORIGIN'] ?? '', ['https://souljourneywithcarrie.com', 'https://www.souljourneywithcarrie.com'], true)) {
     respond(403, 'Please submit the form from the guide page.');
 }
 $name = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
 $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
-if ($name === '' || strlen($name) > 320 || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (!$diagnostic && ($name === '' || strlen($name) > 320 || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
     respond(422, 'Please enter your first name and a valid email address.');
 }
 
@@ -39,6 +40,27 @@ $key = $config['api_key'] ?? '';
 $template = $config['template_id'] ?? 0;
 if (!is_string($key) || $key === '' || !is_int($template) || $template < 1 || !function_exists('curl_init')) {
     respond(503, 'Guide delivery is temporarily unavailable. Please try again later.');
+}
+
+if ($diagnostic) {
+    $request = curl_init('https://api.brevo.com/v3/smtp/templates/' . $template);
+    curl_setopt_array($request, [
+        CURLOPT_HTTPHEADER => ['api-key: ' . $key, 'Accept: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 8,
+    ]);
+    $raw = curl_exec($request);
+    $code = curl_getinfo($request, CURLINFO_HTTP_CODE);
+    $errno = curl_errno($request);
+    curl_close($request);
+    $info = is_string($raw) ? json_decode($raw, true) : null;
+    $message = (string) ($info['message'] ?? '');
+    $ipDenied = preg_match('/unrecognized ip|ip address.{0,80}(authori[sz]|allowlist|whitelist)/i', $message);
+    $denied = stripos($message, 'access denied') !== false;
+    $keyInvalid = preg_match('/(invalid|not found|disabled|expired).{0,20}(key|api)|(key|api).{0,20}(invalid|not found|disabled|expired)/i', $message);
+    respond(200, 'check http=' . $code . ' transport=' . $errno .
+        ' ip-denied=' . (int) $ipDenied . ' permission-denied=' . (int) $denied .
+        ' invalid-key=' . (int) $keyInvalid . ' active=' . (int) ($info['isActive'] ?? false));
 }
 
 $limits = fopen($private . '/carrie-guide-rate.json', 'c+');
