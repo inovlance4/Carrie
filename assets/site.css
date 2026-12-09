@@ -666,3 +666,26 @@ main .about-hero h1 span { color: #79602e; }
   .booking-calendar-frame { min-height: 730px; }
   #cal-booking-inline, #cal-booking-inline iframe { min-height: 710px; }
 }
+
+
+/* Mobile-only heart symbol; preserve complete existing desktop wordmark */
+.nav-shell .nav .nav-mobile-logo { display: none !important; }
+@media (max-width: 740px) {
+  .nav-shell .nav.wrap { min-height: 82px; height: 82px; }
+  .nav-shell .nav .nav-brand {
+    width: 78px;
+    min-width: 78px;
+    flex: 0 0 78px;
+    height: 78px;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .nav-shell .nav .nav-logo { display: none !important; }
+  .nav-shell .nav .nav-mobile-logo {
+    display: block !important;
+    width: 72px;
+    height: 72px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+}
