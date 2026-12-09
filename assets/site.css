@@ -417,9 +417,10 @@ footer.site-footer {
 }
 .site-footer .footer-copyright {
   margin-top: 32px;
-  padding: 16px 24px;
-  background-color: #192F2A;
-  color: #FFFFFF;
+  padding: 18px 24px;
+  background-color: #073526;
+  border-top: 1px solid rgba(251, 219, 131, .24);
+  color: #E4EBE5;
   font: 400 13px/1.5 Arial, sans-serif;
   text-align: center;
 }
