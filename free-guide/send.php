@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+
+function respond(int $status, string $message): void
+{
+    http_response_code($status);
+    header('Cache-Control: no-store');
+    if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['success' => $status === 200, 'message' => $message]);
+    } else {
+        header('Content-Type: text/html; charset=utf-8');
+        echo '<!doctype html><meta charset="utf-8"><title>Free guide</title><p>' .
+            htmlspecialchars($message, ENT_QUOTES, 'UTF-8') .
+            '</p><a href="/free-guide/">Back to the guide page</a>';
+    }
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    respond(405, 'Use the signup form to request the guide.');
+}
+if (!in_array($_SERVER['HTTP_ORIGIN'] ?? '', ['https://souljourneywithcarrie.com', 'https://www.souljourneywithcarrie.com'], true)) {
+    respond(403, 'Please submit the form from the guide page.');
+}
+$name = is_string($_POST['name'] ?? null) ? trim($_POST['name']) : '';
+$email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
+if ($name === '' || strlen($name) > 320 || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    respond(422, 'Please enter your first name and a valid email address.');
+}
+
+$private = dirname(__DIR__, 2);
+$configPath = $private . '/carrie-brevo.secret';
+$config = is_readable($configPath)
+    ? json_decode((string) file_get_contents($configPath), true)
+    : null;
+$key = $config['api_key'] ?? '';
+$template = $config['template_id'] ?? 0;
+if (!is_string($key) || $key === '' || !is_int($template) || $template < 1 || !function_exists('curl_init')) {
+    respond(503, 'Guide delivery is temporarily unavailable. Please try again later.');
+}
+
+$limits = fopen($private . '/carrie-guide-rate.json', 'c+');
+if (!$limits || !flock($limits, LOCK_EX)) {
+    respond(503, 'Guide delivery is temporarily unavailable. Please try again later.');
+}
+$now = time();
+$log = json_decode((string) stream_get_contents($limits), true);
+$log = is_array($log) ? array_values(array_filter($log, static function ($item) use ($now) {
+    return $item['time'] > $now - 3600;
+})) : [];
+$recipient = hash_hmac('sha256', strtolower($email), $key);
+$ip = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'] ?? '', $key);
+$recipientCount = count(array_filter($log, static function ($item) use ($recipient) {
+    return $item['recipient'] === $recipient;
+}));
+$ipCount = count(array_filter($log, static function ($item) use ($ip) {
+    return $item['ip'] === $ip;
+}));
+if ($recipientCount >= 2 || $ipCount >= 8 || count($log) >= 50) {
+    fclose($limits);
+    respond(429, 'Too many guide requests. Please check your inbox or try again later.');
+}
+$log[] = ['time' => $now, 'recipient' => $recipient, 'ip' => $ip];
+rewind($limits);
+ftruncate($limits, 0);
+fwrite($limits, json_encode($log));
+fclose($limits);
+
+$payload = json_encode([
+    'templateId' => $template,
+    'to' => [['email' => $email, 'name' => $name]],
+    'params' => ['FIRSTNAME' => $name],
+], JSON_INVALID_UTF8_SUBSTITUTE);
+$request = curl_init('https://api.brevo.com/v3/smtp/email');
+curl_setopt_array($request, [
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => $payload,
+    CURLOPT_HTTPHEADER => ['api-key: ' . $key, 'Content-Type: application/json', 'Accept: application/json'],
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CONNECTTIMEOUT => 4,
+    CURLOPT_TIMEOUT => 12,
+]);
+$body = curl_exec($request);
+$status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+curl_close($request);
+$result = is_string($body) ? json_decode($body, true) : null;
+if ($status !== 201 || empty($result['messageId'])) {
+    respond(502, 'We couldn’t send the guide right now. Please try again later.');
+}
+respond(200, 'Thanks! Check your inbox for your free guide.');

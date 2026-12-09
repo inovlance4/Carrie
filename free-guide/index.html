@@ -25,9 +25,10 @@
 .resource-panel p{line-height:1.9}
 @media(max-width:740px){.resource-hero{padding:65px 18px 50px}.resource-panel{grid-template-columns:1fr;margin:0 20px 65px;gap:30px}.resource-cover{min-height:285px}}
 .guide-privacy{font-size:.875rem;margin:1rem 0 0}.guide-privacy a{text-decoration:underline;text-underline-offset:.2em}
-#guide-signup iframe{display:block;width:100%;border:0}
+#guide-signup{padding:0;box-shadow:none} #guide-status:empty{display:none}
 </style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/free-guide/">
+  <script src="/assets/free-guide.js" defer></script>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -39,7 +40,12 @@
   <div class="resource-cover" aria-hidden="true"><small>Soul Journey Healing</small><strong>5 Beliefs That May Be Shaping How You See Yourself</strong><small>A Guide by Carrie Lynn Taylor</small></div>
   <div>
     <h2 id="guide-signup-title">Get the free guide</h2>
-    <div id="guide-signup"><p>Email signup for the guide is coming soon.</p></div>
+    <form class="contact-form" id="guide-signup" action="/free-guide/send.php" method="post">
+      <label>First name <input name="name" autocomplete="given-name" maxlength="80" required></label>
+      <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <button class="btn" type="submit">Email me the free guide</button>
+      <p id="guide-status" role="status" aria-live="polite"></p>
+    </form>
     <p class="guide-privacy"><a href="/privacy-policy/">Privacy Policy</a></p>
   </div>
 </section>
