@@ -63,7 +63,7 @@ $payload = implode("\r\n", [
     'From: Soul Journey Healing <' . CONTACT_MAILBOX . '>',
     'To: <' . CONTACT_MAILBOX . '>',
     'Reply-To: <' . $email . '>',
-    'Subject: New Soul Journey Healing inquiry',
+    'Subject: New form submission',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
