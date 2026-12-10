@@ -43,6 +43,8 @@
         throw new Error(details || "Submission could not be confirmed.");
       }
       form.reset();
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "generate_lead", lead_type: "contact_form" });
       show("Thank you! Your message was submitted successfully. Carrie will get back to you at the email address you provided.", "success");
     } catch (error) {
       var explanation = error.name === "AbortError"
