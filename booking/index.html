@@ -62,6 +62,18 @@
 Cal("init", "discovery-call", { origin: "https://app.cal.com" });
 Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
+const trackedBookings = new Set();
+Cal.ns["discovery-call"]("on", {
+  action: "bookingSuccessfulV2",
+  callback: ({ detail }) => {
+    const booking = detail?.data;
+    if (!booking?.uid || booking.status?.toLowerCase() !== "accepted" ||
+        booking.paymentRequired || trackedBookings.has(booking.uid)) return;
+    trackedBookings.add(booking.uid);
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "discovery_call_booked" });
+  }
+});
 Cal.ns["discovery-call"]("inline", {
   elementOrSelector: "#cal-booking-inline",
   config: { layout: "month_view", useSlotsViewOnSmallScreen: true },
