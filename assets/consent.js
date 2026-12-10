@@ -53,6 +53,13 @@
   current = getChoice();
   if (current) allow(current);
 
+  document.addEventListener("click", function (event) {
+    if (!current || !current.analytics || !(event.target instanceof Element)) return;
+    if (event.target.closest('a[href^="mailto:" i]')) {
+      window.dataLayer.push({ event: "email_click" });
+    }
+  });
+
   function buildUI() {
     var root = document.createElement("div");
     root.id = "sjh-consent-root";
