@@ -930,3 +930,58 @@ main .about-hero h1 span { color: #79602e; }
 .contact-form .contact-form-status:empty { display: none; }
 .contact-form .contact-form-status.is-success { color: #145934; }
 .contact-form .contact-form-status.is-error { color: #A02D20; }
+
+/* Editorial layout for Carrie’s public pages. */
+body .hero-copy h1,
+body .about-hero h1,
+body .approach-hero h1,
+body .sessions-hero h1,
+body .academy-hero h1{letter-spacing:-.035em;line-height:1.1}
+body .path-grid,
+body .values-grid,
+body .flow-grid,
+body .sessions-cards,
+body .academy-audience-grid,
+body .academy-offer-grid,
+body .academy-pathway-steps,
+body .academy-services-grid{display:grid;grid-template-columns:1fr;gap:0}
+body .path-grid,
+body .sessions-cards,
+body .academy-offer-grid,
+body .academy-services-grid{border-top:1px solid #dce3de}
+body .path-card,
+body .values-grid > *,
+body .flow-grid > *,
+body .sessions-service-card,
+body .academy-audience-item,
+body .academy-offer,
+body .academy-path-step,
+body .academy-service{display:block;min-height:0;padding:22px 0;margin:0;background:transparent;border:0;border-bottom:1px solid #dce3de;border-radius:0;box-shadow:none}
+body .path-card:hover,
+body .sessions-service-card:hover,
+body .academy-service:hover{transform:none;box-shadow:none}
+body .sessions-service-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:16px;align-items:baseline}
+body .sessions-service-card h3,
+body .sessions-service-card p,
+body .sessions-service-card .sessions-card-link{margin:0}
+body .sessions-service-detail{grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:start}
+body .sessions-detail-art{grid-column:1}
+body .sessions-detail-copy{grid-column:2;min-width:0}
+body #oracle .oracle-reading-options,
+body .sessions-modalities{grid-column:1/-1;margin-top:0}
+body #oracle .oracle-reading-options{padding:24px 0 0;background:white;border:0;border-top:1px solid #dce3de;border-radius:0}
+body #oracle .sessions-variant{padding:16px 0;background:transparent;border:0;border-bottom:1px solid #dce3de;border-radius:0}
+body .quote-inline{border-left:0;padding-left:0}
+body .hero::before,body .hero::after,
+body .about-hero::before,body .about-hero::after,
+body .approach-hero::before,body .approach-hero::after,
+body .sessions-hero::before,body .sessions-hero::after,
+body .academy-hero::before,body .academy-hero::after,
+body .sessions-statement::after{background:none;filter:none;content:none}
+body .btn::after,body .text-link::after,body .sessions-button::after,
+body .sessions-card-link::after,body .sessions-subtle-link::after{content:none}
+@media(max-width:800px){
+  body .sessions-service-detail,body .sessions-service-card{grid-template-columns:1fr}
+  body .sessions-detail-copy{grid-column:1}
+  body .sessions-service-card{gap:6px}
+}
