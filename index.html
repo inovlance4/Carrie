@@ -15,22 +15,15 @@
   <style>@media (min-width: 741px) { .introduction-grid { grid-template-columns: repeat(2, 1fr); } }</style>
   <style>
 #home{width:min(1160px,90%);margin:auto;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%;padding:clamp(40px,5vw,84px) 0;color:#073526}
-#practice-title{font:normal clamp(38px,4.1vw,58px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px;text-wrap:balance}
+#practice-title{font:normal clamp(40px,4.8vw,68px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px;text-wrap:balance}
 .practice-intro{min-width:0}
-#practice-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
-#practice-choices a{display:flex;align-items:center;position:relative;min-height:46px;padding:9px 0;color:#375348;font:500 clamp(16px,1.45vw,20px)/1.25 Georgia,serif;text-decoration:none;border-bottom:1px solid #d4ddd7}
-#practice-choices a::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#ac8434;transform:scaleX(0);transform-origin:left}
-#practice-choices a:is(:hover,[aria-current]){color:#073526}
-#practice-choices a[aria-current]{text-shadow:.35px 0 currentColor}
-#practice-choices a:is(:hover,[aria-current])::after{transform:scaleX(1)}
 .practice-art{position:relative;margin:0}
 .practice-art svg{position:absolute;inset:-3%;width:106%;height:106%;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
- #practice-choices a::after{transition:transform .32s ease}
  .practice-art path{animation:trace-arch 1.6s ease-out}
  @keyframes trace-arch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 }
-#practice-summary{font-size:17px;line-height:1.6;color:#354c43;margin:16px 0 20px;min-height:5em;max-width:56ch}
+#practice-summary{font-size:17px;line-height:1.6;color:#354c43;margin:22px 0 30px;max-width:56ch}
 .practice-actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;font-size:15px;font-weight:600}
 #practice-link{background:#073526;color:white;padding:14px 22px;border-radius:2px;text-decoration:none}
 #practice-link:hover{background:#285642}
@@ -41,7 +34,7 @@
  #home{display:block;max-width:570px;padding:32px 0}
  #practice-title{font-size:clamp(34px,8.8vw,50px);margin-bottom:24px}
  .practice-art{width:85%;max-width:360px;margin:32px auto 0}
- #practice-summary{font-size:16px;min-height:6.5em}
+ #practice-summary{font-size:16px}
  .practice-actions{gap:14px;font-size:14px}
  #practice-link{padding:13px 14px}
 }
@@ -54,20 +47,11 @@
 <main id="main">
 <section id="home" aria-labelledby="practice-title">
   <div class="practice-intro">
-    <h1 id="practice-title">Life coaching, Reiki and intuitive readings with Carrie Larson</h1>
-    <nav id="practice-choices" aria-label="Preview a session">
-      <a href="/sessions/#coaching" data-description="Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try." aria-current="true">Life Coaching</a>
-      <a href="/sessions/#soul" data-description="Tell me what’s been on your mind. I’ll combine conversation and energy work around the experience you want to explore.">Soul Journey Healing</a>
-      <a href="/sessions/#activation" data-description="Choose an intention, such as speaking up for yourself. I’ll create a guided exercise around that intention for our session.">Personalized Activation</a>
-      <a href="/sessions/#reiki" data-description="We’ll discuss what you’d like to focus on before I guide you through a Reiki or energy work session.">Reiki &amp; Energy Practices</a>
-      <a href="/sessions/#fire-ice" data-description="This is a specialty session within my Reiki practice. Ask me about the format and how it differs from my other energy sessions.">Fire &amp; Ice Red Rose Reiki</a>
-      <a href="/sessions/#oracle" data-description="Bring a question about a relationship or a decision. We’ll explore the images on the cards and what they bring to mind for you.">Oracle Card Readings</a>
-      <a href="/sessions/#pendulum" data-description="Bring a question you’d like to explore. I use a pendulum to guide our reflection, and you decide what feels relevant to your situation.">Pendulum Healing</a>
-    </nav>
-    <p id="practice-summary" aria-live="polite">Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try.</p>
+    <h1 id="practice-title">When did you learn you had to be the strong one?</h1>
+    <p id="practice-summary">I’m Carrie Larson. I work with women who find it easier to say “I’ll handle it” than to ask for help. Together, we’ll look at where that habit began and what you’d like to do differently the next time someone needs you.</p>
     <div class="practice-actions">
-      <a id="practice-link" href="/sessions/">Explore all sessions</a>
-      <a href="/contact/">Contact Carrie</a>
+      <a id="practice-link" href="/contact/">Talk with Carrie</a>
+      <a href="/about/">Meet Carrie</a>
     </div>
   </div>
   <div class="practice-art">
@@ -77,32 +61,7 @@
   </svg>
   </div>
 </section>
-<script>
-{
-  const services = document.querySelectorAll('#practice-choices a');
-  const summary = document.getElementById('practice-summary');
-  const link = document.getElementById('practice-link');
-  function preview(service) {
-    services.forEach(item => item.removeAttribute('aria-current'));
-    service.setAttribute('aria-current', 'true');
-    summary.textContent = service.dataset.description;
-    link.href = service.href;
-    link.textContent = 'View session details';
-    link.setAttribute('aria-label', 'View session details for ' + service.textContent);
-  }
-  services.forEach(service => service.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    preview(service);
-    if (summary.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      summary.animate([{opacity:.45},{opacity:1}], {duration:250});
-      document.querySelector('.practice-art path').animate(
-        [{strokeDashoffset:1},{strokeDashoffset:0}], {duration:950,easing:'ease-out'});
-    }
-  }));
-  preview(services[0]);
-}
-</script>
+
 
 <section class="section wrap" id="sessions"><div class="heading reveal"><h2>There is more than one way to begin.</h2><p>Whether you’re seeking a personal session, a moment of spiritual reflection, or a community to grow with, there is space for you here.</p></div><div class="path-grid"><article class="path-card reveal"><h3>One-to-One Healing Sessions</h3><p>Personalized time to explore beliefs, emotional patterns, and the experiences you’re ready to understand more deeply. Sessions may draw on guided reflection, Reiki, and other practices.</p><a class="text-link" href="/approach/">Learn about the approach</a></article><article class="path-card reveal"><h3>Oracle & Spiritual Experiences</h3><p>Reflect through oracle symbolism, pendulum practices, and intentional experiences designed to invite fresh perspectives and deeper self-awareness.</p><a class="text-link" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;padding-left:0" href="/contact/">Ask about an experience</a></article><article class="path-card reveal"><h3 id="academy">REALity Shift Academy</h3><p>An ongoing monthly space for guided practices, new discoveries, meaningful conversations, and growth alongside a supportive community.</p><a class="text-link" href="/academy/">Explore the Academy</a></article></div></section>
 <section class="section wrap"><div class="heading"><h2>Get to know Soul Journey Healing</h2></div><div class="path-grid introduction-grid"><article class="path-card" id="approach"><h3>My Approach</h3><p>See how Carrie works with you to choose an experience that fits.</p><a class="text-link" href="/approach/">My Approach</a></article><article class="path-card" id="about"><h3>Meet Carrie</h3><p>Get to know Carrie Larson and the story behind Soul Journey Healing.</p><a class="text-link" href="/about/">Meet Carrie</a></article></div></section>
