@@ -15,11 +15,22 @@
   <style>@media (min-width: 741px) { .introduction-grid { grid-template-columns: repeat(2, 1fr); } }</style>
   <style>
 #home{width:min(1160px,90%);margin:auto;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%;padding:clamp(40px,5vw,84px) 0;color:#073526}
-#practice-title{font:normal clamp(42px,4.6vw,66px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 34px;text-wrap:balance}
+#practice-title{font:normal clamp(38px,4.1vw,58px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 20px;text-wrap:balance}
 .practice-intro{min-width:0}
-#home label{display:block;font-size:16px;font-weight:600;margin-bottom:9px}
-#practice-choice{width:100%;padding:13px 10px;border:1px solid #779286;border-radius:2px;background:white;color:#073526;font:normal clamp(17px,1.7vw,23px) Georgia,serif;cursor:pointer}
-#practice-summary{font-size:17px;line-height:1.6;color:#354c43;margin:16px 0 20px;min-height:4.8em;max-width:56ch}
+#practice-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
+#practice-choices a{display:flex;align-items:center;position:relative;min-height:46px;padding:9px 0;color:#375348;font:500 clamp(16px,1.45vw,20px)/1.25 Georgia,serif;text-decoration:none;border-bottom:1px solid #d4ddd7}
+#practice-choices a::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#ac8434;transform:scaleX(0);transform-origin:left}
+#practice-choices a:is(:hover,[aria-current]){color:#073526}
+#practice-choices a[aria-current]{text-shadow:.35px 0 currentColor}
+#practice-choices a:is(:hover,[aria-current])::after{transform:scaleX(1)}
+.practice-art{position:relative;margin:0}
+.practice-art svg{position:absolute;inset:-3%;width:106%;height:106%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #practice-choices a::after{transition:transform .32s ease}
+ .practice-art path{animation:trace-arch 1.6s ease-out}
+ @keyframes trace-arch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+#practice-summary{font-size:17px;line-height:1.6;color:#354c43;margin:16px 0 20px;min-height:5em;max-width:56ch}
 .practice-actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;font-size:15px;font-weight:600}
 #practice-link{background:#073526;color:white;padding:14px 22px;border-radius:2px;text-decoration:none}
 #practice-link:hover{background:#285642}
@@ -29,7 +40,8 @@
 @media(max-width:800px){
  #home{display:block;max-width:570px;padding:32px 0}
  #practice-title{font-size:clamp(34px,8.8vw,50px);margin-bottom:24px}
- #home .practice-photo{width:85%;max-width:360px;margin:32px auto 0}
+ .practice-art{width:85%;max-width:360px;margin:32px auto 0}
+ #practice-summary{font-size:16px;min-height:6.5em}
  .practice-actions{gap:14px;font-size:14px}
  #practice-link{padding:13px 14px}
 }
@@ -43,42 +55,52 @@
 <section id="home" aria-labelledby="practice-title">
   <div class="practice-intro">
     <h1 id="practice-title">Life coaching, Reiki and intuitive readings with Carrie Larson</h1>
-    <label for="practice-choice">Explore my one-on-one sessions</label>
-    <select id="practice-choice">
-      <option value="coaching" data-description="Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try.">Life Coaching</option>
-      <option value="soul" data-description="Tell me what’s been on your mind. I’ll combine conversation and energy work around the experience you want to explore.">Soul Journey Healing</option>
-      <option value="activation" data-description="Choose an intention, such as speaking up for yourself. I’ll create a guided exercise around that intention for our session.">Personalized Activation</option>
-      <option value="reiki" data-description="We’ll discuss what you’d like to focus on before I guide you through a Reiki or energy work session.">Reiki &amp; Energy Practices</option>
-      <option value="fire-ice" data-description="This is a specialty session within my Reiki practice. Ask me about the format and how it differs from my other energy sessions.">Fire &amp; Ice Red Rose Reiki</option>
-      <option value="oracle" data-description="Bring a question about a relationship or a decision. We’ll explore the images on the cards and what they bring to mind for you.">Oracle Card Readings</option>
-      <option value="pendulum" data-description="Bring a question you’d like to explore. I use a pendulum to guide our reflection, and you decide what feels relevant to your situation.">Pendulum Healing</option>
-    </select>
+    <nav id="practice-choices" aria-label="Preview a session">
+      <a href="/sessions/#coaching" data-description="Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try." aria-current="true">Life Coaching</a>
+      <a href="/sessions/#soul" data-description="Tell me what’s been on your mind. I’ll combine conversation and energy work around the experience you want to explore.">Soul Journey Healing</a>
+      <a href="/sessions/#activation" data-description="Choose an intention, such as speaking up for yourself. I’ll create a guided exercise around that intention for our session.">Personalized Activation</a>
+      <a href="/sessions/#reiki" data-description="We’ll discuss what you’d like to focus on before I guide you through a Reiki or energy work session.">Reiki &amp; Energy Practices</a>
+      <a href="/sessions/#fire-ice" data-description="This is a specialty session within my Reiki practice. Ask me about the format and how it differs from my other energy sessions.">Fire &amp; Ice Red Rose Reiki</a>
+      <a href="/sessions/#oracle" data-description="Bring a question about a relationship or a decision. We’ll explore the images on the cards and what they bring to mind for you.">Oracle Card Readings</a>
+      <a href="/sessions/#pendulum" data-description="Bring a question you’d like to explore. I use a pendulum to guide our reflection, and you decide what feels relevant to your situation.">Pendulum Healing</a>
+    </nav>
     <p id="practice-summary" aria-live="polite">Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try.</p>
     <div class="practice-actions">
       <a id="practice-link" href="/sessions/">Explore all sessions</a>
       <a href="/contact/">Contact Carrie</a>
     </div>
   </div>
+  <div class="practice-art">
   <img class="practice-photo" src="/assets/carrie-hero.webp" width="1032" height="1042" fetchpriority="high" alt="Carrie Larson">
+  <svg viewBox="0 0 400 500" fill="none" aria-hidden="true">
+    <path d="M4 370V202a196 196 0 0 1 392 0v260" stroke="#ae883d" pathLength="1" stroke-dasharray="1"/>
+  </svg>
+  </div>
 </section>
 <script>
 {
-  const choice = document.getElementById('practice-choice');
+  const services = document.querySelectorAll('#practice-choices a');
   const summary = document.getElementById('practice-summary');
   const link = document.getElementById('practice-link');
-  function showPractice(event) {
-    const service = choice.selectedOptions[0];
+  function preview(service) {
+    services.forEach(item => item.removeAttribute('aria-current'));
+    service.setAttribute('aria-current', 'true');
     summary.textContent = service.dataset.description;
-    link.href = '/sessions/#' + service.value;
+    link.href = service.href;
     link.textContent = 'View session details';
     link.setAttribute('aria-label', 'View session details for ' + service.textContent);
-    if (event?.type === 'change' && summary.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      summary.animate([{transform:'translateY(5px)'},{transform:'translateY(0)'}], {duration:240,easing:'ease-out'});
-    }
   }
-  choice.addEventListener('change', showPractice);
-  window.addEventListener('pageshow', showPractice);
-  showPractice();
+  services.forEach(service => service.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preview(service);
+    if (summary.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      summary.animate([{opacity:.45},{opacity:1}], {duration:250});
+      document.querySelector('.practice-art path').animate(
+        [{strokeDashoffset:1},{strokeDashoffset:0}], {duration:950,easing:'ease-out'});
+    }
+  }));
+  preview(services[0]);
 }
 </script>
 
