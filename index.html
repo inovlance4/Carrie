@@ -13,14 +13,74 @@
   <link rel="stylesheet" href="/assets/site.css?v=static-portraits-20261214">
   <script src="/assets/site.js" defer></script>
   <style>@media (min-width: 741px) { .introduction-grid { grid-template-columns: repeat(2, 1fr); } }</style>
-  <style>.hero .portrait-panel img { object-position: 85% center; filter: none; }</style>
+  <style>
+#home{width:min(1160px,90%);margin:auto;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:6%;padding:clamp(40px,5vw,84px) 0;color:#073526}
+#practice-title{font:normal clamp(42px,4.6vw,66px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 34px;text-wrap:balance}
+.practice-intro{min-width:0}
+#home label{display:block;font-size:16px;font-weight:600;margin-bottom:9px}
+#practice-choice{width:100%;padding:13px 10px;border:1px solid #779286;border-radius:2px;background:white;color:#073526;font:normal clamp(17px,1.7vw,23px) Georgia,serif;cursor:pointer}
+#practice-summary{font-size:17px;line-height:1.6;color:#354c43;margin:16px 0 20px;min-height:4.8em;max-width:56ch}
+.practice-actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;font-size:15px;font-weight:600}
+#practice-link{background:#073526;color:white;padding:14px 22px;border-radius:2px;text-decoration:none}
+#practice-link:hover{background:#285642}
+.practice-actions a:last-child{color:#073526;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#a38a4a}
+#home :focus-visible{outline:3px solid #957331;outline-offset:4px}
+#home .practice-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:85% center;border-radius:50% 50% 0 0 / 40% 40% 0 0}
+@media(max-width:800px){
+ #home{display:block;max-width:570px;padding:32px 0}
+ #practice-title{font-size:clamp(34px,8.8vw,50px);margin-bottom:24px}
+ #home .practice-photo{width:85%;max-width:360px;margin:32px auto 0}
+ .practice-actions{gap:14px;font-size:14px}
+ #practice-link{padding:13px 14px}
+}
+</style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/">
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
 
 <main id="main">
-<section id="home" class="hero wrap"><div class="hero-copy reveal"><h1>Personal guidance for the changes you want to make</h1><p>A welcoming space to explore old patterns, reconnect with your inner knowing, and discover what personal change could look like for you.</p><div class="hero-links"><a class="btn" href="/contact/">Contact Carrie</a><a href="/sessions/" class="btn alt">Explore Ways to Work Together</a></div></div><div class="hero-visual reveal"><div class="portrait-panel"><img alt="Carrie Larson of Soul Journey Healing" src="/assets/carrie-hero.webp" width="1032" height="1042"></div><div class="frame-outline"></div><div class="hero-side">You don't have to have all the answers to begin.</div></div></section>
+<section id="home" aria-labelledby="practice-title">
+  <div class="practice-intro">
+    <h1 id="practice-title">Life coaching, Reiki and intuitive readings with Carrie Larson</h1>
+    <label for="practice-choice">Explore my one-on-one sessions</label>
+    <select id="practice-choice">
+      <option value="coaching" data-description="Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try.">Life Coaching</option>
+      <option value="soul" data-description="Tell me what’s been on your mind. I’ll combine conversation and energy work around the experience you want to explore.">Soul Journey Healing</option>
+      <option value="activation" data-description="Choose an intention, such as speaking up for yourself. I’ll create a guided exercise around that intention for our session.">Personalized Activation</option>
+      <option value="reiki" data-description="We’ll discuss what you’d like to focus on before I guide you through a Reiki or energy work session.">Reiki &amp; Energy Practices</option>
+      <option value="fire-ice" data-description="This is a specialty session within my Reiki practice. Ask me about the format and how it differs from my other energy sessions.">Fire &amp; Ice Red Rose Reiki</option>
+      <option value="oracle" data-description="Bring a question about a relationship or a decision. We’ll explore the images on the cards and what they bring to mind for you.">Oracle Card Readings</option>
+      <option value="pendulum" data-description="Bring a question you’d like to explore. I use a pendulum to guide our reflection, and you decide what feels relevant to your situation.">Pendulum Healing</option>
+    </select>
+    <p id="practice-summary" aria-live="polite">Bring a decision you keep putting off or a pattern you want to change. We’ll talk through what gets in the way and choose a next step you can try.</p>
+    <div class="practice-actions">
+      <a id="practice-link" href="/sessions/">Explore all sessions</a>
+      <a href="/contact/">Contact Carrie</a>
+    </div>
+  </div>
+  <img class="practice-photo" src="/assets/carrie-hero.webp" width="1032" height="1042" fetchpriority="high" alt="Carrie Larson">
+</section>
+<script>
+{
+  const choice = document.getElementById('practice-choice');
+  const summary = document.getElementById('practice-summary');
+  const link = document.getElementById('practice-link');
+  function showPractice(event) {
+    const service = choice.selectedOptions[0];
+    summary.textContent = service.dataset.description;
+    link.href = '/sessions/#' + service.value;
+    link.textContent = 'View session details';
+    link.setAttribute('aria-label', 'View session details for ' + service.textContent);
+    if (event?.type === 'change' && summary.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      summary.animate([{transform:'translateY(5px)'},{transform:'translateY(0)'}], {duration:240,easing:'ease-out'});
+    }
+  }
+  choice.addEventListener('change', showPractice);
+  window.addEventListener('pageshow', showPractice);
+  showPractice();
+}
+</script>
 
 <section class="section wrap" id="sessions"><div class="heading reveal"><h2>There is more than one way to begin.</h2><p>Whether you’re seeking a personal session, a moment of spiritual reflection, or a community to grow with, there is space for you here.</p></div><div class="path-grid"><article class="path-card reveal"><h3>One-to-One Healing Sessions</h3><p>Personalized time to explore beliefs, emotional patterns, and the experiences you’re ready to understand more deeply. Sessions may draw on guided reflection, Reiki, and other practices.</p><a class="text-link" href="/approach/">Learn about the approach</a></article><article class="path-card reveal"><h3>Oracle & Spiritual Experiences</h3><p>Reflect through oracle symbolism, pendulum practices, and intentional experiences designed to invite fresh perspectives and deeper self-awareness.</p><a class="text-link" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;padding-left:0" href="/contact/">Ask about an experience</a></article><article class="path-card reveal"><h3 id="academy">REALity Shift Academy</h3><p>An ongoing monthly space for guided practices, new discoveries, meaningful conversations, and growth alongside a supportive community.</p><a class="text-link" href="/academy/">Explore the Academy</a></article></div></section>
 <section class="section wrap"><div class="heading"><h2>Get to know Soul Journey Healing</h2></div><div class="path-grid introduction-grid"><article class="path-card" id="approach"><h3>My Approach</h3><p>See how Carrie works with you to choose an experience that fits.</p><a class="text-link" href="/approach/">My Approach</a></article><article class="path-card" id="about"><h3>Meet Carrie</h3><p>Get to know Carrie Larson and the story behind Soul Journey Healing.</p><a class="text-link" href="/about/">Meet Carrie</a></article></div></section>
