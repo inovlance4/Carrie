@@ -12,7 +12,6 @@
   <title>Remember Who You Are | Soul Journey Healing</title>
   <link rel="stylesheet" href="/assets/site.css?v=static-portraits-20261214">
   <script src="/assets/site.js" defer></script>
-  <style>@media (min-width: 741px) { .introduction-grid { grid-template-columns: repeat(2, 1fr); } }</style>
   <style>
 #home{position:relative;isolation:isolate;overflow:hidden;background:#073526;color:white;border-bottom:2px solid #fbdb83}
 #home .practice-photo{position:absolute;z-index:-2;top:0;left:23%;width:85%;max-width:none;height:100%;object-fit:cover;object-position:50% 13%}
@@ -159,6 +158,85 @@
     }
   }
 </style>
+<style>
+  .journey-intro {
+    background: #fff;
+    color: #073526;
+    padding: clamp(48px, 7vw, 100px) 0;
+  }
+  .journey-intro-inner {
+    width: min(100% - 40px, 1240px);
+    margin-inline: auto;
+  }
+  .journey-intro h2 {
+    margin: 0 0 clamp(24px, 4vw, 44px);
+    max-width: 19ch;
+    color: #073526;
+    font: normal clamp(36px, 5vw, 66px)/1.07 Georgia, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .journey-intro article + article {
+    margin-top: 14px;
+  }
+  .journey-intro a {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.7fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 46px);
+    padding: clamp(22px, 3.5vw, 44px);
+    border: 1px solid #ddc486;
+    border-radius: 2px;
+    background: #fff5dc;
+    color: #073526;
+    text-decoration: none;
+  }
+  .journey-intro article + article a {
+    background: #fff9ec;
+  }
+  .journey-intro h3 {
+    margin: 0;
+    font: normal clamp(26px, 3vw, 38px)/1.12 Georgia, serif;
+  }
+  .journey-intro p {
+    margin: 0;
+    color: #354c43;
+    line-height: 1.6;
+  }
+  .journey-intro .journey-link-label {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-color: #886226;
+  }
+  .journey-intro article a:is(:hover, :focus-visible) {
+    background: #ffedc0;
+    border-color: #9b772f;
+  }
+  .journey-intro a:focus-visible {
+    outline: 2px solid #073526;
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .journey-intro a {
+      transition: transform .25s ease, background-color .25s ease, border-color .25s ease;
+    }
+    .journey-intro a:focus-visible {
+      transform: translateX(4px);
+    }
+    @media (hover: hover) {
+      .journey-intro a:hover {
+        transform: translateX(4px);
+      }
+    }
+  }
+  @media (max-width: 760px) {
+    .journey-intro a {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -201,7 +279,25 @@
     <a class="pathways-book" href="/booking/">Book a discovery call</a>
   </div>
 </section>
-<section class="section wrap"><div class="heading"><h2>Get to know Soul Journey Healing</h2></div><div class="path-grid introduction-grid"><article class="path-card" id="approach"><h3>My Approach</h3><p>See how Carrie works with you to choose an experience that fits.</p><a class="text-link" href="/approach/">My Approach</a></article><article class="path-card" id="about"><h3>Meet Carrie</h3><p>Get to know Carrie Larson and the story behind Soul Journey Healing.</p><a class="text-link" href="/about/">Meet Carrie</a></article></div></section>
+<section class="journey-intro" aria-labelledby="journey-intro-title">
+  <div class="journey-intro-inner">
+    <h2 id="journey-intro-title">Get to know Soul Journey Healing</h2>
+    <article id="approach">
+      <a href="/approach/" aria-labelledby="journey-approach-title" aria-describedby="journey-approach-description">
+        <h3 id="journey-approach-title">My Approach</h3>
+        <p id="journey-approach-description">See how Carrie works with you to choose an experience that fits.</p>
+        <span class="journey-link-label" aria-hidden="true">Read about the approach</span>
+      </a>
+    </article>
+    <article id="about">
+      <a href="/about/" aria-labelledby="journey-about-title" aria-describedby="journey-about-description">
+        <h3 id="journey-about-title">Meet Carrie</h3>
+        <p id="journey-about-description">Get to know Carrie Larson and the story behind Soul Journey Healing.</p>
+        <span class="journey-link-label" aria-hidden="true">Read Carrie’s story</span>
+      </a>
+    </article>
+  </div>
+</section>
 <section class="cta" id="contact"><div class="wrap reveal"><h2>You don't have to figure it all out before reaching out.</h2><p>If something here speaks to you, send Carrie a message. Ask questions, explore the options, and begin with a simple conversation.</p><a class="btn" href="/contact/">Contact Carrie</a></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="foot"><div><div class="brand footer-brand"><a class="footer-logo-link" href="/" aria-label="Soul Journey Healing home"><img class="footer-new-logo" src="/assets/soul-journey-logo.webp" alt="" width="192" height="62"></a></div><p>A place for personal reflection, spiritual exploration, and community. Montgomery, Texas.</p></div><div class="footer-nav-panel">
