@@ -39,8 +39,8 @@
   <link rel="canonical" href="https://souljourneywithcarrie.com/">
 <style>
   #sessions {
-    background: linear-gradient(115deg, #073526, #192f2a);
-    color: #fff;
+    background: #edf3ee;
+    color: #073526;
     padding: clamp(56px, 7vw, 108px) 0;
   }
   #sessions .pathways-inner {
@@ -50,18 +50,18 @@
   #sessions h2 {
     max-width: 17ch;
     margin: 0;
-    color: #fff;
+    color: #073526;
     font: normal clamp(36px, 5.2vw, 70px)/1.07 Georgia, serif;
     letter-spacing: -.04em;
     text-wrap: balance;
   }
   #sessions h2 span {
-    color: #fbdb83;
+    color: #3c624e;
   }
   #sessions .pathways-intro {
     margin: 20px 0 32px;
     max-width: 59ch;
-    color: #e1ebe5;
+    color: #354c43;
   }
   #sessions .pathways-grid {
     display: grid;
@@ -75,7 +75,7 @@
     align-items: flex-start;
     padding: clamp(22px, 2.5vw, 34px);
     min-width: 0;
-    background: rgba(255, 255, 255, .045);
+    background: #073526;
     border: 1px solid rgba(251, 219, 131, .38);
     border-radius: 2px;
   }
@@ -92,7 +92,7 @@
     pointer-events: none;
   }
   #sessions .pathway:is(:hover, :focus-within) {
-    background: rgba(255, 255, 255, .09);
+    background: #154737;
     border-color: #fbdb83;
   }
   #sessions .pathway:is(:hover, :focus-within)::before {
@@ -131,7 +131,10 @@
     font-weight: 700;
   }
   #sessions .pathways-book:hover {
-    background: #fff;
+    background: #f3c963;
+  }
+  #sessions .pathways-book:focus-visible {
+    outline-color: #073526;
   }
   @media (prefers-reduced-motion: no-preference) {
     #sessions .pathway {
