@@ -152,6 +152,79 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     .about-practices-inner { grid-template-columns: 1fr; }
   }
 </style>
+<style>
+  .about-letter {
+    padding-block: clamp(54px, 8vw, 105px);
+    background: #fff;
+    color: #073526;
+  }
+  .about-letter-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+    align-items: center;
+    gap: clamp(28px, 7vw, 86px);
+  }
+  .about-letter blockquote {
+    margin: 0;
+    font: normal clamp(32px, 4vw, 60px)/1.12 Georgia, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .about-letter blockquote em { color: #795a26; }
+  .about-letter-note {
+    padding: clamp(24px, 4vw, 48px);
+    background: #073526;
+    border-bottom: 2px solid #fbdb83;
+    color: #edf3ee;
+  }
+  .about-letter-header {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 22px);
+    margin-bottom: 20px;
+  }
+  .about-letter-icon {
+    flex: 0 0 auto;
+    border: 1px solid rgba(251, 219, 131, .42);
+  }
+  .about-letter h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(26px, 3.2vw, 44px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .about-letter p { margin: 0 0 16px; color: inherit; }
+  .about-letter .about-letter-signature {
+    font: italic 30px/1.15 Georgia, serif;
+    color: #fbdb83;
+  }
+  .about-letter details {
+    border-top: 1px solid rgba(251, 219, 131, .35);
+    margin-top: 21px;
+    padding-block: 13px;
+  }
+  .about-letter summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .about-letter details p { margin: 10px 0 0; }
+  .about-letter a {
+    display: inline-block;
+    color: #fbdb83;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .about-letter :is(a, summary):focus-visible {
+    outline: 2px solid #fbdb83;
+    outline-offset: 4px;
+  }
+  @media (max-width: 760px) {
+    .about-letter-inner { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -221,8 +294,35 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     </ul>
   </div>
 </section>
-<section class="quote-section"><div class="container fade"><div class="quote-text">“You don't need to become someone else to begin <em>understanding who you are.</em>”</div></div></section>
-<section class="about-section"><div class="container personal-note"><div class="fade"><h2>There is space for your story here.</h2></div><div class="note-paper fade"><p>Whether you're exploring a pattern that keeps showing up, curious about a spiritual practice, or simply looking for a moment of reflection, you don't need to know exactly where to start.</p><p>Take your time getting to know the work. Browse the sessions or reach out with a question. The next step can be a small one.</p><div class="signature">Carrie</div></div></div></section>
+<section class="about-letter" id="a-note-from-carrie" aria-labelledby="about-letter-title">
+  <div class="about-letter-inner">
+    <blockquote>“You don't need to become someone else to begin <em>understanding who you are.</em>”</blockquote>
+    <div class="about-letter-note">
+      <div class="about-letter-header">
+        <div class="about-practice-icon about-letter-icon" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="12,33 12,59 60,59 60,33 36,15 12,33"/>
+            <polyline points="12,33 36,49 60,33"/>
+            <polyline data-letter-rise points="22,39 22,13 50,13 50,39"/>
+            <polyline data-letter-rise points="28,23 44,23"/>
+            <polyline data-letter-rise points="28,29 44,29"/>
+            <polyline data-letter-rise points="28,35 39,35"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+        <h2 id="about-letter-title">There is space for your story here.</h2>
+      </div>
+      <p>Whether you're exploring a pattern that keeps showing up, curious about a spiritual practice, or simply looking for a moment of reflection, you don't need to know exactly where to start.</p>
+      <p>Take your time getting to know the work. Browse the sessions or reach out with a question. The next step can be a small one.</p>
+      <p class="about-letter-signature">Carrie</p>
+      <details>
+        <summary>What can I share when I reach out?</summary>
+        <p>You can ask about a practice, mention something you’d like to explore, or simply ask where to start. Share as much as you feel comfortable with.</p>
+      </details>
+      <a href="/sessions/" rel="noopener" target="_blank">Browse Carrie’s sessions</a>
+    </div>
+  </div>
+</section>
 <section class="cta-block"><div class="container fade"><h2>Let's begin with a conversation.</h2><p>Tell Carrie a little about what you're looking for. Use the contact form to ask about her services and current availability.</p><a class="button" href="/contact/" rel="noopener" target="_blank">Contact Carrie</a></div></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="footer-logo-link" href="/" aria-label="Soul Journey Healing home" rel="noopener" target="_blank"><img class="footer-new-logo" src="/assets/soul-journey-logo.webp" alt="" width="192" height="62"></a><p>Personal exploration, spiritual reflection, and one-to-one experiences. Montgomery, Texas.</p></div><div class="footer-nav-panel">
@@ -304,10 +404,10 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </script>
 <script>
   {
-    const practices = document.querySelector('#practices');
+    const illustrationSections = document.querySelectorAll('#practices, #a-note-from-carrie');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-    function drawPractice(icon) {
+    function drawIllustration(icon) {
       const container = icon.querySelector('.about-practice-lottie');
       const shapes = Array.from(icon.querySelectorAll('polyline'), (line, index) => {
         const vertices = Array.from(line.points, point => [point.x, point.y]);
@@ -316,6 +416,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
         const outgoingHandles = vertices.map(() => [0, 0]);
         const start = Math.min(index * 6, 30);
         const swing = line.hasAttribute('data-swing');
+        const rise = line.hasAttribute('data-letter-rise');
         const pivot = swing ? [47, 8] : [0, 0];
         const easing = { o: { x: [.33], y: [0] }, i: { x: [.67], y: [1] } };
 
@@ -326,7 +427,10 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
             { t: start, s: [0], e: [100], ...easing },
             { t: start + 35, s: [100] }
           ] }, o: { a: 0, k: 0 }, m: 1 },
-          { ty: 'tr', p: { a: 0, k: pivot }, a: { a: 0, k: pivot },
+          { ty: 'tr', p: rise ? { a: 1, k: [
+              { t: 0, s: [0, 12], e: [0, 0], ...easing },
+              { t: 52, s: [0, 0] }
+            ] } : { a: 0, k: pivot }, a: { a: 0, k: pivot },
             s: { a: 0, k: [100, 100] }, o: { a: 0, k: 100 },
             r: swing ? { a: 1, k: [
               { t: 0, s: [-11], e: [10], ...easing },
@@ -358,7 +462,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
       }
       animation.addEventListener('DOMLoaded', playIllustration);
       animation.addEventListener('complete', () => icon.classList.remove('has-lottie'));
-      icon.closest('.about-practice').addEventListener('pointerenter', event => {
+      icon.closest('.about-practice, .about-letter-note').addEventListener('pointerenter', event => {
         if (event.pointerType !== 'touch' && animation.isLoaded && animation.isPaused) {
           playIllustration();
         }
@@ -366,19 +470,31 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     }
 
     if (motion.matches && 'IntersectionObserver' in window) {
+      let playerReady;
+      function loadPlayer() {
+        if (!playerReady) {
+          playerReady = new Promise(resolve => {
+            const player = document.createElement('script');
+            player.src = '/assets/vendor/lottie-light-5.13.0.min.js';
+            player.onload = () => resolve(window.lottie);
+            player.onerror = () => resolve(null);
+            document.head.append(player);
+          });
+        }
+        return playerReady;
+      }
       const observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        observer.disconnect();
-        const player = document.createElement('script');
-        player.src = '/assets/vendor/lottie-light-5.13.0.min.js';
-        player.onload = () => {
-          if (motion.matches && window.lottie) {
-            practices.querySelectorAll('.about-practice-icon').forEach(drawPractice);
-          }
-        };
-        document.head.append(player);
-      }, { threshold: .2 });
-      observer.observe(practices);
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          loadPlayer().then(player => {
+            if (player && motion.matches) {
+              entry.target.querySelectorAll('.about-practice-icon').forEach(drawIllustration);
+            }
+          });
+        });
+      }, { threshold: .15 });
+      illustrationSections.forEach(section => observer.observe(section));
     }
   }
 </script>
