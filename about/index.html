@@ -32,9 +32,8 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   @media (prefers-reduced-motion: no-preference) {
     #my-story .story-word {
       display: inline-block;
-    }
-    #my-story .story-text-playing .story-word {
-      animation: story-text-reveal .62s cubic-bezier(.22,.75,.27,1) var(--story-delay) both;
+      animation: story-text-reveal 620ms cubic-bezier(.22,.75,.27,1) both paused;
+      animation-delay: calc(var(--story-delay) - var(--story-time, 1220ms));
     }
     @keyframes story-text-reveal {
       from {
@@ -87,19 +86,16 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 
 <script>
   {
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    if (motion.matches && 'IntersectionObserver' in window) {
-      const revealStoryText = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          entry.target.classList.toggle('story-text-playing', entry.isIntersecting);
-        });
-      }, { threshold: .12 });
+    const storyMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (storyMotion.matches) {
+      const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p')];
+      let pendingFrame = 0;
 
-      document.querySelectorAll('#my-story h2, #my-story p').forEach(element => {
-        const words = element.textContent.split(/(\s+)/);
+      storyBlocks.forEach(element => {
         const fragment = document.createDocumentFragment();
         let wordIndex = 0;
-        words.forEach(word => {
+        const interval = element.tagName === 'H2' ? 75 : 17;
+        element.textContent.split(/(\s+)/).forEach(word => {
           if (!word || /^\s+$/.test(word)) {
             fragment.append(word);
             return;
@@ -107,14 +103,36 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
           const span = document.createElement('span');
           span.className = 'story-word';
           span.textContent = word;
-          const interval = element.tagName === 'H2' ? 75 : 17;
           span.style.setProperty('--story-delay', Math.min(wordIndex * interval, 600) + 'ms');
           wordIndex++;
           fragment.append(span);
         });
         element.replaceChildren(fragment);
-        revealStoryText.observe(element);
       });
+
+      function updateStoryReveal() {
+        pendingFrame = 0;
+        if (!storyMotion.matches) return;
+        const height = window.innerHeight;
+        const travel = Math.min(155, height * .24);
+        const positions = storyBlocks.map(element => element.getBoundingClientRect());
+        storyBlocks.forEach((element, index) => {
+          const { top, bottom } = positions[index];
+          const depth = Math.min(height - top, bottom);
+          const progress = Math.max(0, Math.min(1, depth / travel));
+          element.style.setProperty('--story-time', Math.round(progress * 1220) + 'ms');
+        });
+      }
+
+      function scheduleStoryReveal() {
+        if (!pendingFrame) pendingFrame = requestAnimationFrame(updateStoryReveal);
+      }
+
+      window.addEventListener('scroll', scheduleStoryReveal, { passive: true });
+      window.addEventListener('resize', scheduleStoryReveal);
+      window.addEventListener('pageshow', scheduleStoryReveal);
+      storyMotion.addEventListener('change', scheduleStoryReveal);
+      updateStoryReveal();
     }
   }
 </script>
