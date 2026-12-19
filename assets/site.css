@@ -409,7 +409,11 @@ footer .footer-nav-panel .footer-navigation {
 }
 
 footer.site-footer {
-  padding-bottom: 0;
+  padding-bottom: 20px;
+}
+
+footer.site-footer > .sjh-cookie-settings {
+  margin-bottom: 0;
 }
 .site-footer .footer-copyright {
   margin-top: 32px;
