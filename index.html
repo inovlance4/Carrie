@@ -243,16 +243,17 @@
     isolation: isolate;
     overflow: hidden;
     padding: clamp(54px, 7vw, 105px) 0;
-    border-top: 1px solid #fbdb83;
-    background: linear-gradient(110deg, #073526 25%, #192f2a 100%);
-    color: #fff;
+    border-block: 1px solid #d9be78;
+    background: #fbdb83;
+    color: #073526;
   }
   .home-contact::before {
     position: absolute;
     z-index: -1;
     inset: 0;
     background: url('/assets/mobile-heart-symbol.svg') no-repeat right -60px center / clamp(280px, 36vw, 560px);
-    opacity: .09;
+    opacity: .1;
+    filter: brightness(.35);
     content: "";
     pointer-events: none;
   }
@@ -267,18 +268,18 @@
   .home-contact h2 {
     max-width: 23ch;
     margin: 0;
-    color: #fff;
+    color: #073526;
     font: normal clamp(36px, 4.7vw, 68px)/1.08 Georgia, serif;
     letter-spacing: -.04em;
     text-wrap: balance;
   }
   .home-contact h2 span {
-    color: #fbdb83;
+    color: #244c3d;
   }
   .home-contact p {
     max-width: 56ch;
     margin: 20px 0 0;
-    color: #e1ebe5;
+    color: #2e4b40;
     line-height: 1.65;
   }
   .home-contact-actions {
@@ -289,27 +290,27 @@
   .home-contact-primary {
     padding: 14px 23px;
     border-radius: 2px;
-    background: #fbdb83;
-    color: #073526;
+    background: #073526;
+    color: #fff;
     font-weight: 700;
     text-decoration: none;
   }
   .home-contact-primary:hover {
-    background: #fff;
-    color: #073526;
+    background: #192f2a;
+    color: #fff;
   }
   .home-contact-secondary {
-    color: #fff;
+    color: #073526;
     text-decoration: underline;
-    text-decoration-color: #fbdb83;
+    text-decoration-color: #073526;
     text-underline-offset: 6px;
     padding-block: 5px;
   }
   .home-contact-secondary:hover {
-    color: #fbdb83;
+    color: #244c3d;
   }
   .home-contact a:focus-visible {
-    outline: 2px solid #fbdb83;
+    outline: 2px solid #073526;
     outline-offset: 5px;
   }
   @media (max-width: 720px) {
