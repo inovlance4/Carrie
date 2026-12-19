@@ -292,11 +292,127 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     }
   }
 </style>
+<style>
+  .about-intro-hero {
+    background: #edf3ee;
+    color: #073526;
+    padding-block: clamp(46px, 7vw, 106px);
+    border-bottom: 1px solid #c9d5cc;
+  }
+  .about-intro-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: center;
+    gap: clamp(30px, 8vw, 105px);
+  }
+  .about-intro-copy h1 {
+    margin: 0 0 23px;
+    color: #073526;
+    font: normal clamp(46px, 6.6vw, 98px)/1.04 Georgia, serif;
+    letter-spacing: -.045em;
+  }
+  .about-intro-copy p {
+    max-width: 48ch;
+    margin: 0 0 16px;
+    color: #2e4b40;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.65;
+  }
+  .about-intro-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 25px;
+    margin-top: 29px;
+  }
+  .about-intro-secondary {
+    color: #073526;
+    text-decoration: underline;
+    text-decoration-color: #86703c;
+    text-underline-offset: 5px;
+    padding-block: 5px;
+  }
+  .about-intro-hero a:focus-visible {
+    outline: 2px solid #073526;
+    outline-offset: 4px;
+  }
+  .about-intro-portrait {
+    margin: 0;
+    padding: clamp(14px, 2vw, 24px);
+    background: #073526;
+    color: #fff;
+    border-bottom: 2px solid #fbdb83;
+  }
+  .about-intro-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 5.3;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .about-intro-portrait figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+  }
+  .about-intro-portrait strong {
+    display: block;
+    font: normal clamp(23px, 2.35vw, 34px)/1.1 Georgia, serif;
+    color: #fbdb83;
+  }
+  .about-intro-portrait span {
+    display: block;
+    color: #edf3ee;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+  .about-intro-portrait .about-intro-mark {
+    flex: 0 0 auto;
+    width: clamp(48px, 6vw, 72px);
+  }
+  @media (max-width: 760px) {
+    .about-intro-inner { grid-template-columns: 1fr; }
+    .about-intro-portrait { width: min(100%, 470px); }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
 <main>
-<section class="about-hero"><div class="container hero-grid"><div class="fade"><h1>Meet Carrie</h1><p>Not a one-size-fits-all approach. Not another place where you need to have everything figured out. Just a welcoming space to feel seen, explore what has shaped you, and reconnect with yourself.</p><a class="button" href="#my-story" rel="noopener" target="_blank">Get to know me </a></div><div class="portrait-wrap fade"><img class="portrait" src="/assets/carrie-about.jpg" alt="Carrie, founder of Soul Journey Healing"><div class="portrait-outline"></div><div class="floating-note">A space to feel<br>seen, safe &amp; empowered.</div></div></div></section>
+<section class="about-intro-hero" id="meet-carrie" aria-labelledby="meet-carrie-title">
+  <div class="about-intro-inner">
+    <div class="about-intro-copy">
+      <h1 id="meet-carrie-title">Meet Carrie</h1>
+      <p>I’m Carrie Larson, the founder of Soul Journey Healing. I offer one-to-one sessions for people who want to understand the beliefs and patterns that keep showing up in their lives.</p>
+      <p>We start with what’s on your mind and choose a way to explore it together, whether that’s guided reflection, visualization, or a spiritual practice.</p>
+      <div class="about-intro-actions">
+        <a class="about-practices-link" href="#my-story" rel="noopener" target="_blank">Read Carrie’s story</a>
+        <a class="about-intro-secondary" href="/approach/" rel="noopener" target="_blank">Explore her approach</a>
+      </div>
+    </div>
+    <figure class="about-intro-portrait">
+      <img src="/assets/carrie-about.jpg" alt="Carrie Larson" fetchpriority="high">
+      <figcaption>
+        <div>
+          <strong>Carrie Larson</strong>
+          <span>Founder, Soul Journey Healing</span>
+        </div>
+        <div class="about-practice-icon about-intro-mark" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="36,59 29,54 19,46 12,38 9,31 9,24 12,18 18,14 25,13 31,16 36,22 41,16 47,13 54,14 60,18 63,24 63,31 60,38 53,46 43,54 36,59"/>
+            <polyline points="36,50 30,44 26,38 25,33 27,29 31,26 36,26 41,28 44,32 44,37 41,41 37,42 34,40 33,37 34,34 37,34 38,36"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
 <section class="about-section" id="my-story"><div class="container two-col"><div><h2>Some journeys begin by looking within.</h2><div class="small-line"></div></div><div><p class="paragraph-leading">“I believe understanding yourself is a powerful place to begin.”</p><p>Soul Journey Healing grew out of Carrie's own experiences, learning, and personal exploration. Her work is shaped by a curiosity about the beliefs we carry, the patterns we repeat, and the ways we can create more room for choice and self-understanding.</p><p>Today, she creates space for people to slow down, feel heard, and explore what might be beneath the surface — without the pressure to arrive with all the answers.</p><p>Her approach is personal rather than prescriptive: a conversation about where you are, what you hope to explore, and what feels right for you.</p></div></div></section>
 <section class="about-section section-sand"><div class="container editorial"><img class="image-square fade" src="/assets/carrie-home.jpg" alt="Carrie of Soul Journey Healing"><div class="fade"><h2>Your experience deserves a personal approach.</h2><p>Carrie doesn't define her work by Reiki alone. Depending on an individual's goals and interests, she may draw from guided reflection, guided visualization, energy-based practices, intuitive reflection, and approaches she has developed through her own work.</p><p>Rather than offering the same experience to everyone, she begins with the person in front of her. What you're navigating, what you're curious about, and what you feel ready to explore all matter.</p><a class="button button-outline" href="/approach/" rel="noopener" target="_blank">Explore my approach</a></div></div></section>
@@ -498,7 +614,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </script>
 <script>
   {
-    const illustrationSections = document.querySelectorAll('#practices, #a-note-from-carrie, #start-a-conversation');
+    const illustrationSections = document.querySelectorAll('#meet-carrie, #practices, #a-note-from-carrie, #start-a-conversation');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
     function drawIllustration(icon) {
