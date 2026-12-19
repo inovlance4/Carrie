@@ -380,6 +380,61 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     .about-intro-portrait { width: min(100%, 470px); }
   }
 </style>
+<style>
+  .about-expect {
+    background: #073526;
+    color: #edf3ee;
+    padding-block: clamp(55px, 8vw, 110px);
+  }
+  .about-expect-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(28px, 7vw, 96px);
+  }
+  .about-expect h2 {
+    margin: 0;
+    max-width: 18ch;
+    color: #fff;
+    font: normal clamp(35px, 4.5vw, 65px)/1.1 Georgia, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .about-expect-intro p {
+    margin: 20px 0 0;
+    max-width: 37ch;
+    color: #edf3ee;
+  }
+  .about-expect-items { border-top: 1px solid rgba(251, 219, 131, .42); }
+  .about-expect-item { border-bottom: 1px solid rgba(251, 219, 131, .42); }
+  .about-expect-item summary {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: clamp(14px, 2vw, 24px);
+    min-height: 76px;
+    padding: 10px clamp(10px, 2vw, 24px);
+    list-style: none;
+    cursor: pointer;
+  }
+  .about-expect-item summary::-webkit-details-marker { display: none; }
+  .about-expect-item summary:focus-visible { outline: 2px solid #fbdb83; outline-offset: -3px; }
+  .about-expect-item[open], .about-expect-item summary:hover { background: #164537; }
+  .about-expect-item .about-expect-icon { width: 56px; background: transparent; }
+  .about-expect-label { color: #fbdb83; font: normal clamp(26px, 3vw, 37px)/1.12 Georgia, serif; }
+  .about-expect-indicator::before { content: "+"; color: #fbdb83; font-size: 22px; }
+  .about-expect-item[open] .about-expect-indicator::before { content: "−"; }
+  .about-expect-item p {
+    padding: 0 clamp(12px, 3vw, 34px) 20px calc(56px + clamp(14px, 2vw, 24px) + clamp(10px, 2vw, 24px));
+    margin: 0;
+    color: #edf3ee;
+  }
+  @media (max-width: 760px) {
+    .about-expect-inner { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -416,7 +471,63 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 
 <section class="about-section" id="my-story"><div class="container two-col"><div><h2>Some journeys begin by looking within.</h2><div class="small-line"></div></div><div><p class="paragraph-leading">“I believe understanding yourself is a powerful place to begin.”</p><p>Soul Journey Healing grew out of Carrie's own experiences, learning, and personal exploration. Her work is shaped by a curiosity about the beliefs we carry, the patterns we repeat, and the ways we can create more room for choice and self-understanding.</p><p>Today, she creates space for people to slow down, feel heard, and explore what might be beneath the surface — without the pressure to arrive with all the answers.</p><p>Her approach is personal rather than prescriptive: a conversation about where you are, what you hope to explore, and what feels right for you.</p></div></div></section>
 <section class="about-section section-sand"><div class="container editorial"><img class="image-square fade" src="/assets/carrie-home.jpg" alt="Carrie of Soul Journey Healing"><div class="fade"><h2>Your experience deserves a personal approach.</h2><p>Carrie doesn't define her work by Reiki alone. Depending on an individual's goals and interests, she may draw from guided reflection, guided visualization, energy-based practices, intuitive reflection, and approaches she has developed through her own work.</p><p>Rather than offering the same experience to everyone, she begins with the person in front of her. What you're navigating, what you're curious about, and what you feel ready to explore all matter.</p><a class="button button-outline" href="/approach/" rel="noopener" target="_blank">Explore my approach</a></div></div></section>
-<section class="values"><div class="container"><h2>What you can expect when we work together</h2><p class="intro">Three guiding intentions behind the space Carrie hopes to create for every person she works with.</p><div class="values-grid"><div class="value fade"><span class="value-number">01 /</span><h3>Seen.</h3><p>A place where your experiences, questions, and individuality are acknowledged without judgment.</p></div><div class="value fade"><span class="value-number">02 /</span><h3>Safe.</h3><p>A gentle environment for reflection, where you can move at a pace that feels comfortable for you.</p></div><div class="value fade"><span class="value-number">03 /</span><h3>Empowered.</h3><p>Space to recognize your own choices, perspectives, and possibilities rather than being told who to become.</p></div></div></div></section>
+<section class="about-expect" id="what-to-expect" aria-labelledby="about-expect-title">
+  <div class="about-expect-inner">
+    <div class="about-expect-intro">
+      <h2 id="about-expect-title">What you can expect when we work together</h2>
+      <p>Here’s what guides the conversation, from the first question to what you take away.</p>
+    </div>
+    <div class="about-expect-items">
+      <details class="about-expect-item" name="carrie-session-values" open>
+        <summary>
+          <span class="about-practice-icon about-expect-icon" aria-hidden="true">
+            <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <polyline points="9,35 15,29 22,23 29,20 36,19 43,20 50,23 57,29 63,35 57,41 50,47 43,50 36,51 29,50 22,47 15,41 9,35"/>
+              <polyline points="36,26 41,28 44,32 44,38 41,42 36,44 31,42 28,38 28,32 31,28 36,26"/>
+            </svg>
+            <span class="about-practice-lottie"></span>
+          </span>
+          <span class="about-expect-label">Seen</span>
+          <span class="about-expect-indicator" aria-hidden="true"></span>
+        </summary>
+        <p>We start with what you want to talk about. You can bring a question, a familiar pattern, or something you’re still finding the words for.</p>
+      </details>
+      <details class="about-expect-item" name="carrie-session-values">
+        <summary>
+          <span class="about-practice-icon about-expect-icon" aria-hidden="true">
+            <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <polyline points="36,11 43,13 50,17 56,23 60,30 61,36 60,43 56,50 50,56 43,60 36,61 29,60 22,56 16,50 12,43 11,36 12,30 16,23 22,17 29,13 36,11"/>
+              <polyline points="31,28 31,44"/>
+              <polyline points="41,28 41,44"/>
+            </svg>
+            <span class="about-practice-lottie"></span>
+          </span>
+          <span class="about-expect-label">Safe</span>
+          <span class="about-expect-indicator" aria-hidden="true"></span>
+        </summary>
+        <p>You can pause, skip a question, or ask to take things more slowly. Share as much as feels comfortable for you.</p>
+      </details>
+      <details class="about-expect-item" name="carrie-session-values">
+        <summary>
+          <span class="about-practice-icon about-expect-icon" aria-hidden="true">
+            <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <polyline points="36,60 36,34 38,27 45,19 53,13"/>
+              <polyline points="36,40 31,31 24,26 15,22"/>
+              <polyline points="36,32 34,23 34,13"/>
+              <polyline points="12,19 15,22 13,26"/>
+              <polyline points="31,16 34,13 37,16"/>
+              <polyline points="49,12 53,13 53,17"/>
+            </svg>
+            <span class="about-practice-lottie"></span>
+          </span>
+          <span class="about-expect-label">Empowered</span>
+          <span class="about-expect-indicator" aria-hidden="true"></span>
+        </summary>
+        <p>We make room for your own perspective. You choose which ideas fit and what, if anything, you want to take into daily life.</p>
+      </details>
+    </div>
+  </div>
+</section>
 <section class="about-practices" id="practices" aria-labelledby="practices-title">
   <div class="about-practices-inner">
     <div class="about-practices-intro">
@@ -614,7 +725,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </script>
 <script>
   {
-    const illustrationSections = document.querySelectorAll('#meet-carrie, #practices, #a-note-from-carrie, #start-a-conversation');
+    const illustrationSections = document.querySelectorAll('#meet-carrie, #what-to-expect, #practices, #a-note-from-carrie, #start-a-conversation');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
     function drawIllustration(icon) {
@@ -672,6 +783,10 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
       }
       animation.addEventListener('DOMLoaded', playIllustration);
       animation.addEventListener('complete', () => icon.classList.remove('has-lottie'));
+      const disclosure = icon.closest('.about-expect-item');
+      disclosure?.addEventListener('toggle', () => {
+        if (disclosure.open && animation.isLoaded && animation.isPaused) playIllustration();
+      });
       icon.closest('.about-practice, .about-letter-note')?.addEventListener('pointerenter', event => {
         if (event.pointerType !== 'touch' && animation.isLoaded && animation.isPaused) {
           playIllustration();
