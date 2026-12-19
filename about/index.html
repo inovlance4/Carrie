@@ -352,42 +352,48 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   {
     const storyMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     if (storyMotion.matches && 'IntersectionObserver' in window) {
-      const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p, #about-letter-title')];
+      const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p, #a-note-from-carrie blockquote')];
       const segmenter = typeof Intl.Segmenter === 'function'
         ? new Intl.Segmenter('en', { granularity: 'grapheme' })
         : null;
 
       storyBlocks.forEach(element => {
-        const fragment = document.createDocumentFragment();
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
         let wordIndex = 0;
-        const interval = element.tagName === 'H2' ? 85 : 22;
-        element.textContent.split(/(\s+)/).forEach(word => {
-          if (!word || /^\s+$/.test(word)) {
-            fragment.append(word);
-            return;
-          }
-          const span = document.createElement('span');
-          span.className = 'story-word';
-          const ink = document.createElement('span');
-          ink.className = 'story-ink';
-          ink.textContent = word;
-          const slice = document.createElement('span');
-          slice.className = 'story-slice';
-          slice.setAttribute('aria-hidden', 'true');
-          const letters = segmenter ? [...segmenter.segment(word)].map(part => part.segment) : [...word];
-          letters.forEach((letter, index) => {
-            const piece = document.createElement('span');
-            piece.className = 'story-letter';
-            piece.textContent = letter;
-            const delay = Math.min(wordIndex * interval, 510) + (index % 7) * 45;
-            piece.style.setProperty('--story-delay', delay + 'ms');
-            slice.append(piece);
+        const interval = element.matches('h2, blockquote') ? 70 : 22;
+
+        textNodes.forEach(node => {
+          const fragment = document.createDocumentFragment();
+          node.data.split(/(\s+)/).forEach(word => {
+            if (!word || /^\s+$/.test(word)) {
+              fragment.append(word);
+              return;
+            }
+            const span = document.createElement('span');
+            span.className = 'story-word';
+            const ink = document.createElement('span');
+            ink.className = 'story-ink';
+            ink.textContent = word;
+            const slice = document.createElement('span');
+            slice.className = 'story-slice';
+            slice.setAttribute('aria-hidden', 'true');
+            const letters = segmenter ? [...segmenter.segment(word)].map(part => part.segment) : [...word];
+            letters.forEach((letter, index) => {
+              const piece = document.createElement('span');
+              piece.className = 'story-letter';
+              piece.textContent = letter;
+              const delay = Math.min(wordIndex * interval, 510) + (index % 7) * 45;
+              piece.style.setProperty('--story-delay', delay + 'ms');
+              slice.append(piece);
+            });
+            wordIndex++;
+            span.append(ink, slice);
+            fragment.append(span);
           });
-          wordIndex++;
-          span.append(ink, slice);
-          fragment.append(span);
+          node.replaceWith(fragment);
         });
-        element.replaceChildren(fragment);
       });
 
       const storyObserver = new IntersectionObserver((entries, observer) => {
