@@ -45,8 +45,8 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     }
     #my-story [data-story-revealing] .story-letter {
       display: inline-block;
-      animation: story-slice-up 500ms cubic-bezier(.32,.03,.22,1) both paused;
-      animation-delay: calc(var(--story-delay) - var(--story-time));
+      animation: story-slice-up 500ms cubic-bezier(.32,.03,.22,1) both;
+      animation-delay: var(--story-delay);
     }
     #my-story [data-story-revealing] .story-letter:nth-child(3n + 2) {
       animation-name: story-slice-down;
@@ -103,9 +103,8 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 <script>
   {
     const storyMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    if (storyMotion.matches) {
+    if (storyMotion.matches && 'IntersectionObserver' in window) {
       const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p')];
-      let pendingFrame = 0;
       const segmenter = typeof Intl.Segmenter === 'function'
         ? new Intl.Segmenter('en', { granularity: 'grapheme' })
         : null;
@@ -143,30 +142,15 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
         element.replaceChildren(fragment);
       });
 
-      function updateStoryReveal() {
-        pendingFrame = 0;
-        if (!storyMotion.matches) return;
-        const height = window.innerHeight;
-        const travel = Math.min(350, height * .48);
-        const positions = storyBlocks.map(element => element.getBoundingClientRect());
-        storyBlocks.forEach((element, index) => {
-          const { top, bottom } = positions[index];
-          const depth = Math.min(height - top, bottom);
-          const progress = Math.max(0, Math.min(1, depth / travel));
-          element.style.setProperty('--story-time', Math.round(progress * 1280) + 'ms');
-          element.toggleAttribute('data-story-revealing', progress > 0 && progress < 1);
+      const storyObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          entry.target.setAttribute('data-story-revealing', '');
+          window.setTimeout(() => entry.target.removeAttribute('data-story-revealing'), 1350);
         });
-      }
-
-      function scheduleStoryReveal() {
-        if (!pendingFrame) pendingFrame = requestAnimationFrame(updateStoryReveal);
-      }
-
-      window.addEventListener('scroll', scheduleStoryReveal, { passive: true });
-      window.addEventListener('resize', scheduleStoryReveal);
-      window.addEventListener('pageshow', scheduleStoryReveal);
-      storyMotion.addEventListener('change', scheduleStoryReveal);
-      updateStoryReveal();
+      }, { threshold: .12 });
+      storyBlocks.forEach(element => storyObserver.observe(element));
     }
   }
 </script>
