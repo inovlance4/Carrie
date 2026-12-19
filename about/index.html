@@ -29,26 +29,26 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/about/">
 <style>
-  :is(#my-story, #a-note-from-carrie) .story-slice { display: none; }
+  :is(#meet-carrie, #my-story, #a-note-from-carrie) .story-slice { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-word {
+    :is(#meet-carrie, #my-story, #a-note-from-carrie) [data-story-revealing] .story-word {
       display: inline-block;
       position: relative;
     }
-    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-ink { opacity: 0; }
-    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-slice {
+    :is(#meet-carrie, #my-story, #a-note-from-carrie) [data-story-revealing] .story-ink { opacity: 0; }
+    :is(#meet-carrie, #my-story, #a-note-from-carrie) [data-story-revealing] .story-slice {
       display: block;
       position: absolute;
       inset: 0 auto auto 0;
       white-space: nowrap;
       pointer-events: none;
     }
-    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-letter {
+    :is(#meet-carrie, #my-story, #a-note-from-carrie) [data-story-revealing] .story-letter {
       display: inline-block;
       animation: story-slice-up 500ms cubic-bezier(.32,.03,.22,1) both;
       animation-delay: var(--story-delay);
     }
-    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-letter:nth-child(3n + 2) {
+    :is(#meet-carrie, #my-story, #a-note-from-carrie) [data-story-revealing] .story-letter:nth-child(3n + 2) {
       animation-name: story-slice-down;
     }
     @keyframes story-slice-up {
@@ -294,38 +294,39 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </style>
 <style>
   .about-intro-hero {
-    background: #edf3ee;
+    background: linear-gradient(90deg, #fff 0 62%, #edf3ee 62% 100%);
     color: #073526;
-    padding-block: clamp(46px, 7vw, 106px);
-    border-bottom: 1px solid #c9d5cc;
+    padding-block: clamp(44px, 5vw, 84px);
+    border-bottom: 1px solid #dce6df;
   }
   .about-intro-inner {
-    width: min(100% - 42px, 1240px);
+    width: min(100% - 48px, 1330px);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
     align-items: center;
-    gap: clamp(30px, 8vw, 105px);
+    gap: clamp(32px, 7vw, 108px);
   }
   .about-intro-copy h1 {
-    margin: 0 0 23px;
+    margin: 0 0 clamp(17px, 2vw, 27px);
     color: #073526;
-    font: normal clamp(46px, 6.6vw, 98px)/1.04 Georgia, serif;
-    letter-spacing: -.045em;
+    font: normal clamp(50px, 7.6vw, 108px)/.98 Georgia, serif;
+    letter-spacing: -.05em;
   }
   .about-intro-copy p {
-    max-width: 48ch;
-    margin: 0 0 16px;
+    max-width: 45ch;
+    margin: 0;
     color: #2e4b40;
-    font-size: clamp(16px, 1.3vw, 19px);
+    font-size: clamp(17px, 1.35vw, 21px);
     line-height: 1.65;
+    text-wrap: pretty;
   }
   .about-intro-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px 25px;
-    margin-top: 29px;
+    gap: 12px 24px;
+    margin-top: 28px;
   }
   .about-intro-secondary {
     color: #073526;
@@ -340,29 +341,30 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   }
   .about-intro-portrait {
     margin: 0;
-    padding: clamp(14px, 2vw, 24px);
-    background: #073526;
-    color: #fff;
-    border-bottom: 2px solid #fbdb83;
+    min-width: 0;
+    background: #edf3ee;
   }
   .about-intro-portrait img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 5.3;
+    aspect-ratio: 1.12;
     object-fit: cover;
-    object-position: center 42%;
+    object-position: center 37%;
   }
   .about-intro-portrait figcaption {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding-top: 15px;
+    gap: 14px;
+    padding: 12px clamp(16px, 2.2vw, 26px);
+    border-bottom: 2px solid #fbdb83;
+    background: #073526;
+    color: #edf3ee;
   }
   .about-intro-portrait strong {
     display: block;
-    font: normal clamp(23px, 2.35vw, 34px)/1.1 Georgia, serif;
+    font: normal clamp(22px, 2vw, 31px)/1.1 Georgia, serif;
     color: #fbdb83;
   }
   .about-intro-portrait span {
@@ -373,11 +375,12 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   }
   .about-intro-portrait .about-intro-mark {
     flex: 0 0 auto;
-    width: clamp(48px, 6vw, 72px);
+    width: clamp(44px, 5vw, 60px);
   }
   @media (max-width: 760px) {
-    .about-intro-inner { grid-template-columns: 1fr; }
-    .about-intro-portrait { width: min(100%, 470px); }
+    .about-intro-hero { background: #fff; }
+    .about-intro-inner { width: min(100% - 40px, 560px); grid-template-columns: 1fr; }
+    .about-intro-portrait img { aspect-ratio: 1.16; object-position: center 34%; }
   }
 </style>
 <style>
@@ -510,8 +513,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   <div class="about-intro-inner">
     <div class="about-intro-copy">
       <h1 id="meet-carrie-title">Meet Carrie</h1>
-      <p>I’m Carrie Larson, the founder of Soul Journey Healing. I offer one-to-one sessions for people who want to understand the beliefs and patterns that keep showing up in their lives.</p>
-      <p>We start with what’s on your mind and choose a way to explore it together, whether that’s guided reflection, visualization, or a spiritual practice.</p>
+      <p>I’m Carrie Larson, founder of Soul Journey Healing. In one-to-one sessions, we explore the beliefs and patterns that keep showing up in your life, starting with what’s on your mind.</p>
       <div class="about-intro-actions">
         <a class="about-practices-link" href="#my-story" rel="noopener" target="_blank">Read Carrie’s story</a>
         <a class="about-intro-secondary" href="/approach/" rel="noopener" target="_blank">Explore her approach</a>
@@ -758,7 +760,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   {
     const storyMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     if (storyMotion.matches && 'IntersectionObserver' in window) {
-      const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p, #a-note-from-carrie blockquote')];
+      const storyBlocks = [...document.querySelectorAll('#meet-carrie-title, #my-story h2, #my-story p, #a-note-from-carrie blockquote')];
       const segmenter = typeof Intl.Segmenter === 'function'
         ? new Intl.Segmenter('en', { granularity: 'grapheme' })
         : null;
@@ -768,7 +770,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
         const textNodes = [];
         while (walker.nextNode()) textNodes.push(walker.currentNode);
         let wordIndex = 0;
-        const interval = element.matches('h2, blockquote') ? 70 : 22;
+        const interval = element.matches('h1, h2, blockquote') ? 70 : 22;
 
         textNodes.forEach(node => {
           const fragment = document.createDocumentFragment();
