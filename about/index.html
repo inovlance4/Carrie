@@ -29,26 +29,26 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/about/">
 <style>
-  #my-story .story-slice { display: none; }
+  :is(#my-story, #a-note-from-carrie) .story-slice { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    #my-story [data-story-revealing] .story-word {
+    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-word {
       display: inline-block;
       position: relative;
     }
-    #my-story [data-story-revealing] .story-ink { opacity: 0; }
-    #my-story [data-story-revealing] .story-slice {
+    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-ink { opacity: 0; }
+    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-slice {
       display: block;
       position: absolute;
       inset: 0 auto auto 0;
       white-space: nowrap;
       pointer-events: none;
     }
-    #my-story [data-story-revealing] .story-letter {
+    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-letter {
       display: inline-block;
       animation: story-slice-up 500ms cubic-bezier(.32,.03,.22,1) both;
       animation-delay: var(--story-delay);
     }
-    #my-story [data-story-revealing] .story-letter:nth-child(3n + 2) {
+    :is(#my-story, #a-note-from-carrie) [data-story-revealing] .story-letter:nth-child(3n + 2) {
       animation-name: story-slice-down;
     }
     @keyframes story-slice-up {
@@ -352,7 +352,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   {
     const storyMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     if (storyMotion.matches && 'IntersectionObserver' in window) {
-      const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p')];
+      const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p, #about-letter-title')];
       const segmenter = typeof Intl.Segmenter === 'function'
         ? new Intl.Segmenter('en', { granularity: 'grapheme' })
         : null;
