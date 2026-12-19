@@ -237,6 +237,90 @@
     }
   }
 </style>
+<style>
+  #contact.home-contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(54px, 7vw, 105px) 0;
+    border-top: 1px solid #fbdb83;
+    background: linear-gradient(110deg, #073526 25%, #192f2a 100%);
+    color: #fff;
+  }
+  .home-contact::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('/assets/mobile-heart-symbol.svg') no-repeat right -60px center / clamp(280px, 36vw, 560px);
+    opacity: .09;
+    content: "";
+    pointer-events: none;
+  }
+  .home-contact-inner {
+    width: min(100% - 40px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, .32fr);
+    gap: clamp(28px, 7vw, 100px);
+  }
+  .home-contact h2 {
+    max-width: 23ch;
+    margin: 0;
+    color: #fff;
+    font: normal clamp(36px, 4.7vw, 68px)/1.08 Georgia, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .home-contact h2 span {
+    color: #fbdb83;
+  }
+  .home-contact p {
+    max-width: 56ch;
+    margin: 20px 0 0;
+    color: #e1ebe5;
+    line-height: 1.65;
+  }
+  .home-contact-actions {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+  }
+  .home-contact-primary {
+    padding: 14px 23px;
+    border-radius: 2px;
+    background: #fbdb83;
+    color: #073526;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .home-contact-primary:hover {
+    background: #fff;
+    color: #073526;
+  }
+  .home-contact-secondary {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: #fbdb83;
+    text-underline-offset: 6px;
+    padding-block: 5px;
+  }
+  .home-contact-secondary:hover {
+    color: #fbdb83;
+  }
+  .home-contact a:focus-visible {
+    outline: 2px solid #fbdb83;
+    outline-offset: 5px;
+  }
+  @media (max-width: 720px) {
+    .home-contact-inner {
+      grid-template-columns: 1fr;
+    }
+    .home-contact::before {
+      background-position: right -90px bottom -90px;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -298,7 +382,18 @@
     </article>
   </div>
 </section>
-<section class="cta" id="contact"><div class="wrap reveal"><h2>You don't have to figure it all out before reaching out.</h2><p>If something here speaks to you, send Carrie a message. Ask questions, explore the options, and begin with a simple conversation.</p><a class="btn" href="/contact/">Contact Carrie</a></div></section>
+<section class="home-contact" id="contact" aria-labelledby="home-contact-title">
+  <div class="home-contact-inner">
+    <div>
+      <h2 id="home-contact-title">You don't have to figure it all out <span>before reaching out.</span></h2>
+      <p>If something here speaks to you, send Carrie a message. Ask questions, explore the options, and begin with a simple conversation.</p>
+    </div>
+    <div class="home-contact-actions">
+      <a class="home-contact-primary" href="/contact/">Contact Carrie</a>
+      <a class="home-contact-secondary" href="/booking/">Book a discovery call</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="foot"><div><div class="brand footer-brand"><a class="footer-logo-link" href="/" aria-label="Soul Journey Healing home"><img class="footer-new-logo" src="/assets/soul-journey-logo.webp" alt="" width="192" height="62"></a></div><p>A place for personal reflection, spiritual exploration, and community. Montgomery, Texas.</p></div><div class="footer-nav-panel">
   <nav class="footer-navigation" aria-label="Footer navigation">
