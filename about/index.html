@@ -141,7 +141,8 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     border-radius: 2px;
   }
   .about-practice-static { width: 84%; height: auto; }
-  .about-practice-lottie { position: absolute; inset: 8%; }
+  .about-practice-lottie { position: absolute; inset: 8%; visibility: hidden; }
+  .about-practice-icon.has-lottie .about-practice-lottie { visibility: visible; }
   .about-practice-icon.has-lottie .about-practice-static { visibility: hidden; }
   @media (prefers-reduced-motion: reduce) {
     .about-practice-icon.has-lottie .about-practice-static { visibility: visible; }
@@ -310,14 +311,16 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
       const container = icon.querySelector('.about-practice-lottie');
       const shapes = Array.from(icon.querySelectorAll('polyline'), (line, index) => {
         const vertices = Array.from(line.points, point => [point.x, point.y]);
-        const handles = vertices.map(() => [0, 0]);
+        // Lottie offsets both tangent arrays in place, so they must be independent.
+        const incomingHandles = vertices.map(() => [0, 0]);
+        const outgoingHandles = vertices.map(() => [0, 0]);
         const start = Math.min(index * 6, 30);
         const swing = line.hasAttribute('data-swing');
         const pivot = swing ? [47, 8] : [0, 0];
         const easing = { o: { x: [.33], y: [0] }, i: { x: [.67], y: [1] } };
 
         return { ty: 'gr', it: [
-          { ty: 'sh', ks: { a: 0, k: { i: handles, o: handles, v: vertices, c: false } } },
+          { ty: 'sh', ks: { a: 0, k: { i: incomingHandles, o: outgoingHandles, v: vertices, c: false } } },
           { ty: 'st', c: { a: 0, k: [1, .859, .514, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.7 }, lc: 2, lj: 2 },
           { ty: 'tm', s: { a: 0, k: 0 }, e: { a: 1, k: [
             { t: start, s: [0], e: [100], ...easing },
@@ -348,14 +351,16 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
           }]
         }
       });
-      animation.addEventListener('DOMLoaded', () => {
+      function playIllustration() {
+        if (!motion.matches) return;
         icon.classList.add('has-lottie');
-        if (motion.matches) animation.goToAndPlay(0, true);
-        else animation.goToAndStop(79, true);
-      });
+        animation.goToAndPlay(0, true);
+      }
+      animation.addEventListener('DOMLoaded', playIllustration);
+      animation.addEventListener('complete', () => icon.classList.remove('has-lottie'));
       icon.closest('.about-practice').addEventListener('pointerenter', event => {
-        if (event.pointerType !== 'touch' && motion.matches && animation.isPaused) {
-          animation.goToAndPlay(0, true);
+        if (event.pointerType !== 'touch' && animation.isLoaded && animation.isPaused) {
+          playIllustration();
         }
       });
     }
