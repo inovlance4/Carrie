@@ -29,21 +29,37 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/about/">
 <style>
+  #my-story .story-slice { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    #my-story .story-word {
+    #my-story [data-story-revealing] .story-word {
       display: inline-block;
-      animation: story-text-reveal 620ms cubic-bezier(.22,.75,.27,1) both paused;
-      animation-delay: calc(var(--story-delay) - var(--story-time, 1220ms));
+      position: relative;
     }
-    @keyframes story-text-reveal {
-      from {
-        transform: translateY(.55em);
-        clip-path: inset(56% -.16em 44% -.16em);
-      }
-      to {
-        transform: translateY(0);
-        clip-path: inset(-.18em -.16em);
-      }
+    #my-story [data-story-revealing] .story-ink { opacity: 0; }
+    #my-story [data-story-revealing] .story-slice {
+      display: block;
+      position: absolute;
+      inset: 0 auto auto 0;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #my-story [data-story-revealing] .story-letter {
+      display: inline-block;
+      animation: story-slice-up 500ms cubic-bezier(.32,.03,.22,1) both paused;
+      animation-delay: calc(var(--story-delay) - var(--story-time));
+    }
+    #my-story [data-story-revealing] .story-letter:nth-child(3n + 2) {
+      animation-name: story-slice-down;
+    }
+    @keyframes story-slice-up {
+      from { transform: translateY(.78em); clip-path: inset(-.14em -.2em 110%); }
+      38% { clip-path: inset(-.14em -.2em 52%); }
+      to { transform: translateY(0); clip-path: inset(-.22em -.2em); }
+    }
+    @keyframes story-slice-down {
+      from { transform: translateY(-.76em); clip-path: inset(110% -.2em -.16em); }
+      38% { clip-path: inset(52% -.2em -.16em); }
+      to { transform: translateY(0); clip-path: inset(-.22em -.2em); }
     }
   }
 </style>
@@ -90,11 +106,14 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     if (storyMotion.matches) {
       const storyBlocks = [...document.querySelectorAll('#my-story h2, #my-story p')];
       let pendingFrame = 0;
+      const segmenter = typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter('en', { granularity: 'grapheme' })
+        : null;
 
       storyBlocks.forEach(element => {
         const fragment = document.createDocumentFragment();
         let wordIndex = 0;
-        const interval = element.tagName === 'H2' ? 75 : 17;
+        const interval = element.tagName === 'H2' ? 85 : 22;
         element.textContent.split(/(\s+)/).forEach(word => {
           if (!word || /^\s+$/.test(word)) {
             fragment.append(word);
@@ -102,9 +121,23 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
           }
           const span = document.createElement('span');
           span.className = 'story-word';
-          span.textContent = word;
-          span.style.setProperty('--story-delay', Math.min(wordIndex * interval, 600) + 'ms');
+          const ink = document.createElement('span');
+          ink.className = 'story-ink';
+          ink.textContent = word;
+          const slice = document.createElement('span');
+          slice.className = 'story-slice';
+          slice.setAttribute('aria-hidden', 'true');
+          const letters = segmenter ? [...segmenter.segment(word)].map(part => part.segment) : [...word];
+          letters.forEach((letter, index) => {
+            const piece = document.createElement('span');
+            piece.className = 'story-letter';
+            piece.textContent = letter;
+            const delay = Math.min(wordIndex * interval, 510) + (index % 7) * 45;
+            piece.style.setProperty('--story-delay', delay + 'ms');
+            slice.append(piece);
+          });
           wordIndex++;
+          span.append(ink, slice);
           fragment.append(span);
         });
         element.replaceChildren(fragment);
@@ -114,13 +147,14 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
         pendingFrame = 0;
         if (!storyMotion.matches) return;
         const height = window.innerHeight;
-        const travel = Math.min(155, height * .24);
+        const travel = Math.min(350, height * .48);
         const positions = storyBlocks.map(element => element.getBoundingClientRect());
         storyBlocks.forEach((element, index) => {
           const { top, bottom } = positions[index];
           const depth = Math.min(height - top, bottom);
           const progress = Math.max(0, Math.min(1, depth / travel));
-          element.style.setProperty('--story-time', Math.round(progress * 1220) + 'ms');
+          element.style.setProperty('--story-time', Math.round(progress * 1280) + 'ms');
+          element.toggleAttribute('data-story-revealing', progress > 0 && progress < 1);
         });
       }
 
