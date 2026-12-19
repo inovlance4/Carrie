@@ -439,6 +439,69 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     .about-expect-inner { grid-template-columns: 1fr; }
   }
 </style>
+<style>
+  .about-personal-approach {
+    padding-block: clamp(54px, 7.5vw, 105px);
+    background: #fff5dc;
+    color: #073526;
+  }
+  .personal-approach-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 88px);
+  }
+  .personal-approach-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.06;
+    object-fit: cover;
+    object-position: center 48%;
+    background: #f4e3b9;
+    border: 1px solid #bda46f;
+  }
+  .personal-approach-heading {
+    display: flex;
+    align-items: start;
+    gap: clamp(12px, 2.5vw, 30px);
+  }
+  .personal-approach-heading h2 {
+    flex: 1;
+    margin: 0;
+    color: #073526;
+    font: normal clamp(34px, 4.2vw, 60px)/1.09 Georgia, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .personal-approach-heading .personal-approach-art {
+    flex: 0 0 auto;
+    width: clamp(53px, 6vw, 77px);
+  }
+  .personal-approach-copy p {
+    margin: 19px 0;
+    color: #334c40;
+    line-height: 1.65;
+  }
+  .personal-approach-details {
+    border-block: 1px solid #c7b077;
+    margin: 22px 0;
+    padding: 12px 0;
+  }
+  .personal-approach-details summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .personal-approach-details summary::marker { color: #795a26; }
+  .personal-approach-details summary:focus-visible { outline: 2px solid #073526; outline-offset: 4px; }
+  .personal-approach-details p { margin: 10px 0 0; }
+  @media (max-width: 760px) {
+    .personal-approach-inner { grid-template-columns: 1fr; }
+    .personal-approach-photo { max-width: 510px; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -474,7 +537,31 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </section>
 
 <section class="about-section" id="my-story"><div class="container two-col"><div><h2>Some journeys begin by looking within.</h2><div class="small-line"></div></div><div><p class="paragraph-leading">“I believe understanding yourself is a powerful place to begin.”</p><p>Soul Journey Healing grew out of Carrie's own experiences, learning, and personal exploration. Her work is shaped by a curiosity about the beliefs we carry, the patterns we repeat, and the ways we can create more room for choice and self-understanding.</p><p>Today, she creates space for people to slow down, feel heard, and explore what might be beneath the surface — without the pressure to arrive with all the answers.</p><p>Her approach is personal rather than prescriptive: a conversation about where you are, what you hope to explore, and what feels right for you.</p></div></div></section>
-<section class="about-section section-sand"><div class="container editorial"><img class="image-square fade" src="/assets/carrie-home.jpg" alt="Carrie of Soul Journey Healing"><div class="fade"><h2>Your experience deserves a personal approach.</h2><p>Carrie doesn't define her work by Reiki alone. Depending on an individual's goals and interests, she may draw from guided reflection, guided visualization, energy-based practices, intuitive reflection, and approaches she has developed through her own work.</p><p>Rather than offering the same experience to everyone, she begins with the person in front of her. What you're navigating, what you're curious about, and what you feel ready to explore all matter.</p><a class="button button-outline" href="/approach/" rel="noopener" target="_blank">Explore my approach</a></div></div></section>
+<section class="about-personal-approach" id="personal-approach" aria-labelledby="personal-approach-title">
+  <div class="personal-approach-inner">
+    <img class="personal-approach-photo" src="/assets/carrie-home.jpg" alt="Carrie Larson of Soul Journey Healing" loading="lazy" decoding="async">
+    <div class="personal-approach-copy">
+      <div class="personal-approach-heading">
+        <h2 id="personal-approach-title">Your experience deserves a personal approach.</h2>
+        <div class="about-practice-icon personal-approach-art" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="10,17 17,17 25,21 30,28 36,36 43,36"/>
+            <polyline points="10,36 43,36"/>
+            <polyline points="10,55 17,55 25,51 30,44 36,36"/>
+            <polyline points="43,36 44,32 47,29 51,28 55,29 58,32 59,36 58,40 55,43 51,44 47,43 44,40 43,36"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+      </div>
+      <p>Carrie starts with what you bring to the conversation. That might be a familiar pattern you want to understand, a question about a spiritual practice, or a situation you’d like to see differently.</p>
+      <details class="personal-approach-details">
+        <summary>How do we decide what to try?</summary>
+        <p>You can talk with Carrie about what interests you and what you feel ready to explore. A session may include guided reflection, visualization, Reiki, or intuitive practices, depending on what fits the conversation.</p>
+      </details>
+      <a class="about-practices-link" href="/approach/" rel="noopener" target="_blank">Explore my approach</a>
+    </div>
+  </div>
+</section>
 <section class="about-expect" id="what-to-expect" aria-labelledby="about-expect-title">
   <div class="about-expect-inner">
     <div class="about-expect-intro">
@@ -729,7 +816,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </script>
 <script>
   {
-    const illustrationSections = document.querySelectorAll('#meet-carrie, #what-to-expect, #practices, #a-note-from-carrie, #start-a-conversation');
+    const illustrationSections = document.querySelectorAll('#meet-carrie, #personal-approach, #what-to-expect, #practices, #a-note-from-carrie, #start-a-conversation');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
     function drawIllustration(icon) {
@@ -787,7 +874,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
       }
       animation.addEventListener('DOMLoaded', playIllustration);
       animation.addEventListener('complete', () => icon.classList.remove('has-lottie'));
-      const disclosure = icon.closest('.about-expect-item');
+      const disclosure = icon.closest('.about-expect-item') || icon.closest('.personal-approach-copy')?.querySelector('.personal-approach-details');
       disclosure?.addEventListener('toggle', () => {
         if (disclosure.open && animation.isLoaded && animation.isPaused) playIllustration();
       });
