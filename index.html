@@ -328,52 +328,56 @@
     position: relative;
     isolation: isolate;
   }
-  #sessions .pathways-inner::before,
-  .journey-intro-inner::before {
-    content: "";
+  .home-section-art {
     position: absolute;
     z-index: -1;
     top: 0;
     right: 0;
-    width: clamp(92px, 14vw, 182px);
-    aspect-ratio: 1;
+    width: clamp(128px, 19vw, 228px);
+    height: auto;
+    overflow: visible;
     pointer-events: none;
-    background: url('/assets/mobile-heart-symbol.svg') center / contain no-repeat;
-    opacity: var(--mark-opacity);
+    color: #8a6a31;
+    opacity: .43;
   }
-  #sessions {
-    --mark-opacity: .19;
-    --mark-offset: 16px;
-    --mark-turn: -8deg;
+  .journal-page {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
   }
-  .journey-intro {
-    --mark-opacity: .15;
-    --mark-offset: -12px;
-    --mark-turn: 7deg;
-  }
-  #contact.home-contact {
-    --mark-opacity: .09;
-    --mark-offset: 16px;
-  }
-  @media (max-width: 600px) {
-    #sessions { --mark-opacity: .10; }
-    .journey-intro { --mark-opacity: .10; }
+  @media (max-width: 720px) {
+    .home-section-art {
+      opacity: .12;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #sessions.brand-mark-in-view .pathways-inner::before,
-    .journey-intro.brand-mark-in-view .journey-intro-inner::before,
-    #contact.brand-mark-in-view::before {
-      animation: brand-mark-arrive 1.15s cubic-bezier(.2,.65,.3,1) both;
+    .brand-mark-in-view .pathway-art path,
+    .brand-mark-in-view .pathway-art circle {
+      stroke-dasharray: 1;
+      animation: draw-pathway-line .95s ease-out both;
     }
-    @keyframes brand-mark-arrive {
-      from {
-        opacity: 0;
-        transform: translateY(var(--mark-offset)) scale(.94) rotate(var(--mark-turn, 0deg));
-      }
-      to {
-        opacity: var(--mark-opacity);
-        transform: none;
-      }
+    .brand-mark-in-view .pathway-art .pathway-branch {
+      animation-delay: .25s;
+    }
+    .brand-mark-in-view .pathway-art circle {
+      animation-delay: .64s;
+    }
+    .brand-mark-in-view .journal-page {
+      animation: open-journal .95s cubic-bezier(.24,.72,.27,1) both;
+    }
+    #contact.brand-mark-in-view::before {
+      animation: settle-heart-mark 1.15s ease-out both;
+    }
+    @keyframes draw-pathway-line {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes open-journal {
+      from { transform: scaleX(.06); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes settle-heart-mark {
+      from { transform: scale(.92); opacity: 0; }
+      to { transform: none; opacity: .09; }
     }
   }
 </style>
@@ -397,6 +401,13 @@
 
 <section id="sessions" aria-labelledby="pathways-title">
   <div class="pathways-inner">
+    <svg class="home-section-art pathway-art" width="216" height="150" viewBox="0 0 216 150" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M27 126c40 0 66-21 77-52 7-21 20-44 50-51"/>
+      <path class="pathway-branch" pathLength="1" d="M73 114c20-11 39-18 64-17 15 0 33-5 57-17M93 95c12-23 8-45-16-61"/>
+      <circle pathLength="1" cx="73" cy="31" r="4"/>
+      <circle pathLength="1" cx="159" cy="22" r="4"/>
+      <circle pathLength="1" cx="199" cy="77" r="4"/>
+    </svg>
     <h2 id="pathways-title">There is more than one <span>way to begin.</span></h2>
     <p class="pathways-intro">Explore a private session, bring a question to a reading, or join Carrie’s monthly group.</p>
     <div class="pathways-grid">
@@ -421,6 +432,14 @@
 </section>
 <section class="journey-intro" aria-labelledby="journey-intro-title">
   <div class="journey-intro-inner">
+    <svg class="home-section-art journal-art" width="216" height="150" viewBox="0 0 216 150" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M108 121c-22-16-50-22-77-14V41c27-8 55-2 77 14z"/>
+      <path d="M43 55c17-3 35 0 52 8M43 69c17-3 35 0 52 8M43 83c17-3 35 0 52 8"/>
+      <g class="journal-page">
+        <path d="M108 121c22-16 50-22 77-14V41c-27-8-55-2-77 14z"/>
+        <path d="M121 65c17-9 35-12 52-9M121 79c17-9 35-12 52-9M121 93c17-9 35-12 52-9"/>
+      </g>
+    </svg>
     <h2 id="journey-intro-title">Get to know Soul Journey Healing</h2>
     <article id="approach">
       <a href="/approach/" aria-labelledby="journey-approach-title" aria-describedby="journey-approach-description" rel="noopener" target="_blank">
