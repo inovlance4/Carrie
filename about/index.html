@@ -28,13 +28,33 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 .about-section h2 { line-height: 1.17; letter-spacing: -.045em; }
 </style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/about/">
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    #my-story .story-word {
+      display: inline-block;
+    }
+    #my-story .story-text-playing .story-word {
+      animation: story-text-reveal .62s cubic-bezier(.22,.75,.27,1) var(--story-delay) both;
+    }
+    @keyframes story-text-reveal {
+      from {
+        transform: translateY(.55em);
+        clip-path: inset(56% -.16em 44% -.16em);
+      }
+      to {
+        transform: translateY(0);
+        clip-path: inset(-.18em -.16em);
+      }
+    }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
 <main>
 <section class="about-hero"><div class="container hero-grid"><div class="fade"><h1>Meet Carrie</h1><p>Not a one-size-fits-all approach. Not another place where you need to have everything figured out. Just a welcoming space to feel seen, explore what has shaped you, and reconnect with yourself.</p><a class="button" href="#my-story" rel="noopener" target="_blank">Get to know me </a></div><div class="portrait-wrap fade"><img class="portrait" src="/assets/carrie-about.jpg" alt="Carrie, founder of Soul Journey Healing"><div class="portrait-outline"></div><div class="floating-note">A space to feel<br>seen, safe &amp; empowered.</div></div></div></section>
 
-<section class="about-section" id="my-story"><div class="container two-col"><div class="fade"><h2>Some journeys begin by looking within.</h2><div class="small-line"></div></div><div class="fade"><p class="paragraph-leading">“I believe understanding yourself is a powerful place to begin.”</p><p>Soul Journey Healing grew out of Carrie's own experiences, learning, and personal exploration. Her work is shaped by a curiosity about the beliefs we carry, the patterns we repeat, and the ways we can create more room for choice and self-understanding.</p><p>Today, she creates space for people to slow down, feel heard, and explore what might be beneath the surface — without the pressure to arrive with all the answers.</p><p>Her approach is personal rather than prescriptive: a conversation about where you are, what you hope to explore, and what feels right for you.</p></div></div></section>
+<section class="about-section" id="my-story"><div class="container two-col"><div><h2>Some journeys begin by looking within.</h2><div class="small-line"></div></div><div><p class="paragraph-leading">“I believe understanding yourself is a powerful place to begin.”</p><p>Soul Journey Healing grew out of Carrie's own experiences, learning, and personal exploration. Her work is shaped by a curiosity about the beliefs we carry, the patterns we repeat, and the ways we can create more room for choice and self-understanding.</p><p>Today, she creates space for people to slow down, feel heard, and explore what might be beneath the surface — without the pressure to arrive with all the answers.</p><p>Her approach is personal rather than prescriptive: a conversation about where you are, what you hope to explore, and what feels right for you.</p></div></div></section>
 <section class="about-section section-sand"><div class="container editorial"><img class="image-square fade" src="/assets/carrie-home.jpg" alt="Carrie of Soul Journey Healing"><div class="fade"><h2>Your experience deserves a personal approach.</h2><p>Carrie doesn't define her work by Reiki alone. Depending on an individual's goals and interests, she may draw from guided reflection, guided visualization, energy-based practices, intuitive reflection, and approaches she has developed through her own work.</p><p>Rather than offering the same experience to everyone, she begins with the person in front of her. What you're navigating, what you're curious about, and what you feel ready to explore all matter.</p><a class="button button-outline" href="/approach/" rel="noopener" target="_blank">Explore my approach</a></div></div></section>
 <section class="values"><div class="container"><h2>What you can expect when we work together</h2><p class="intro">Three guiding intentions behind the space Carrie hopes to create for every person she works with.</p><div class="values-grid"><div class="value fade"><span class="value-number">01 /</span><h3>Seen.</h3><p>A place where your experiences, questions, and individuality are acknowledged without judgment.</p></div><div class="value fade"><span class="value-number">02 /</span><h3>Safe.</h3><p>A gentle environment for reflection, where you can move at a pace that feels comfortable for you.</p></div><div class="value fade"><span class="value-number">03 /</span><h3>Empowered.</h3><p>Space to recognize your own choices, perspectives, and possibilities rather than being told who to become.</p></div></div></div></section>
 <section class="about-section"><div class="container approach-grid"><div class="fade"><h2>The practices Carrie draws on</h2><p>Carrie's sessions may incorporate a blend of techniques and reflective experiences based on the person's interests and the type of session selected.</p><div class="method-list"><div class="method"><strong>Guided Reflection</strong><span>Exploring beliefs and familiar patterns</span></div><div class="method"><strong>Guided Visualization</strong><span>Creating space for imagination and self-reflection</span></div><div class="method"><strong>Energy Practices</strong><span>Including Reiki and other modalities</span></div><div class="method"><strong>Intuitive Experiences</strong><span>Oracle, pendulum and spiritual reflection</span></div></div><a class="button button-outline" style="margin-top:31px" href="/sessions/" rel="noopener" target="_blank">See ways to work together</a></div></div></section>
@@ -65,4 +85,37 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
   <div class="footer-copyright">© 2026 Soul Journey Healing. All rights reserved.</div>
 </footer>
 
+<script>
+  {
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (motion.matches && 'IntersectionObserver' in window) {
+      const revealStoryText = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle('story-text-playing', entry.isIntersecting);
+        });
+      }, { threshold: .12 });
+
+      document.querySelectorAll('#my-story h2, #my-story p').forEach(element => {
+        const words = element.textContent.split(/(\s+)/);
+        const fragment = document.createDocumentFragment();
+        let wordIndex = 0;
+        words.forEach(word => {
+          if (!word || /^\s+$/.test(word)) {
+            fragment.append(word);
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'story-word';
+          span.textContent = word;
+          const interval = element.tagName === 'H2' ? 75 : 17;
+          span.style.setProperty('--story-delay', Math.min(wordIndex * interval, 600) + 'ms');
+          wordIndex++;
+          fragment.append(span);
+        });
+        element.replaceChildren(fragment);
+        revealStoryText.observe(element);
+      });
+    }
+  }
+</script>
 </body></html>
