@@ -63,6 +63,86 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     }
   }
 </style>
+<style>
+  .about-practices {
+    background: #edf3ee;
+    color: #073526;
+    padding-block: clamp(54px, 8vw, 112px);
+  }
+  .about-practices-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 7vw, 100px);
+    align-items: start;
+  }
+  .about-practices h2 {
+    margin: 0;
+    color: #073526;
+    font-size: clamp(38px, 4.6vw, 66px);
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .about-practices-intro p {
+    max-width: 39ch;
+    margin: 20px 0 28px;
+    color: #334c40;
+  }
+  .about-practices-link {
+    display: inline-block;
+    padding: 13px 20px;
+    background: #073526;
+    border: 1px solid #073526;
+    border-radius: 2px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .about-practices-link:hover { background: #244c3d; color: #fff; }
+  .about-practices-link:focus-visible { outline: 2px solid #073526; outline-offset: 4px; }
+  .about-practices-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #b9c8bd;
+  }
+  .about-practice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(15px, 2.5vw, 28px);
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #b9c8bd;
+  }
+  .about-practice h3 {
+    margin: 0 0 5px;
+    color: #073526;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.16;
+  }
+  .about-practice p { margin: 0; color: #334c40; }
+  .about-practice-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(60px, 7vw, 90px);
+    aspect-ratio: 1;
+    background: #073526;
+    border-radius: 2px;
+  }
+  .about-practice-static { width: 84%; height: auto; }
+  .about-practice-lottie { position: absolute; inset: 8%; }
+  .about-practice-icon.has-lottie .about-practice-static { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .about-practice-icon.has-lottie .about-practice-static { visibility: visible; }
+    .about-practice-lottie { display: none; }
+  }
+  @media (max-width: 760px) {
+    .about-practices-inner { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -72,7 +152,66 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 <section class="about-section" id="my-story"><div class="container two-col"><div><h2>Some journeys begin by looking within.</h2><div class="small-line"></div></div><div><p class="paragraph-leading">“I believe understanding yourself is a powerful place to begin.”</p><p>Soul Journey Healing grew out of Carrie's own experiences, learning, and personal exploration. Her work is shaped by a curiosity about the beliefs we carry, the patterns we repeat, and the ways we can create more room for choice and self-understanding.</p><p>Today, she creates space for people to slow down, feel heard, and explore what might be beneath the surface — without the pressure to arrive with all the answers.</p><p>Her approach is personal rather than prescriptive: a conversation about where you are, what you hope to explore, and what feels right for you.</p></div></div></section>
 <section class="about-section section-sand"><div class="container editorial"><img class="image-square fade" src="/assets/carrie-home.jpg" alt="Carrie of Soul Journey Healing"><div class="fade"><h2>Your experience deserves a personal approach.</h2><p>Carrie doesn't define her work by Reiki alone. Depending on an individual's goals and interests, she may draw from guided reflection, guided visualization, energy-based practices, intuitive reflection, and approaches she has developed through her own work.</p><p>Rather than offering the same experience to everyone, she begins with the person in front of her. What you're navigating, what you're curious about, and what you feel ready to explore all matter.</p><a class="button button-outline" href="/approach/" rel="noopener" target="_blank">Explore my approach</a></div></div></section>
 <section class="values"><div class="container"><h2>What you can expect when we work together</h2><p class="intro">Three guiding intentions behind the space Carrie hopes to create for every person she works with.</p><div class="values-grid"><div class="value fade"><span class="value-number">01 /</span><h3>Seen.</h3><p>A place where your experiences, questions, and individuality are acknowledged without judgment.</p></div><div class="value fade"><span class="value-number">02 /</span><h3>Safe.</h3><p>A gentle environment for reflection, where you can move at a pace that feels comfortable for you.</p></div><div class="value fade"><span class="value-number">03 /</span><h3>Empowered.</h3><p>Space to recognize your own choices, perspectives, and possibilities rather than being told who to become.</p></div></div></div></section>
-<section class="about-section"><div class="container approach-grid"><div class="fade"><h2>The practices Carrie draws on</h2><p>Carrie's sessions may incorporate a blend of techniques and reflective experiences based on the person's interests and the type of session selected.</p><div class="method-list"><div class="method"><strong>Guided Reflection</strong><span>Exploring beliefs and familiar patterns</span></div><div class="method"><strong>Guided Visualization</strong><span>Creating space for imagination and self-reflection</span></div><div class="method"><strong>Energy Practices</strong><span>Including Reiki and other modalities</span></div><div class="method"><strong>Intuitive Experiences</strong><span>Oracle, pendulum and spiritual reflection</span></div></div><a class="button button-outline" style="margin-top:31px" href="/sessions/" rel="noopener" target="_blank">See ways to work together</a></div></div></section>
+<section class="about-practices" id="practices" aria-labelledby="practices-title">
+  <div class="about-practices-inner">
+    <div class="about-practices-intro">
+      <h2 id="practices-title">The practices Carrie draws on</h2>
+      <p>Carrie may combine these practices based on what you want to explore and the type of session you choose.</p>
+      <a class="about-practices-link" href="/sessions/" rel="noopener" target="_blank">See ways to work together</a>
+    </div>
+    <ul class="about-practices-list">
+      <li class="about-practice">
+        <div class="about-practice-icon" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="33,13 15,13 15,53 33,53 38,56 43,53 61,53 61,13 43,13 38,17 33,13"/>
+            <polyline points="38,17 38,56"/>
+            <polyline points="21,23 31,23"/>
+            <polyline points="21,31 31,31"/>
+            <polyline points="45,23 55,23"/>
+            <polyline points="45,31 55,31"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+        <div><h3>Guided Reflection</h3><p>Explore beliefs you’ve carried for years and notice where they show up in everyday life.</p></div>
+      </li>
+      <li class="about-practice">
+        <div class="about-practice-icon" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="56.00,20.00 55.87,21.37 55.47,22.68 54.82,23.89 53.95,24.95 52.89,25.82 51.68,26.47 50.37,26.87 49.00,27.00 47.63,26.87 46.32,26.47 45.11,25.82 44.05,24.95 43.18,23.89 42.53,22.68 42.13,21.37 42.00,20.00 42.13,18.63 42.53,17.32 43.18,16.11 44.05,15.05 45.11,14.18 46.32,13.53 47.63,13.13 49.00,13.00 50.37,13.13 51.68,13.53 52.89,14.18 53.95,15.05 54.82,16.11 55.47,17.32 55.87,18.63 56.00,20.00"/>
+            <polyline points="9,52 27,30 38,42 46,34 64,52 9,52"/>
+            <polyline points="19,58 54,58"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+        <div><h3>Guided Visualization</h3><p>Use a guided mental image to explore a feeling, an intention, or a different way of seeing a situation.</p></div>
+      </li>
+      <li class="about-practice">
+        <div class="about-practice-icon" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="42.00,35.00 41.88,36.17 41.54,37.30 40.99,38.33 40.24,39.24 39.33,39.99 38.30,40.54 37.17,40.88 36.00,41.00 34.83,40.88 33.70,40.54 32.67,39.99 31.76,39.24 31.01,38.33 30.46,37.30 30.12,36.17 30.00,35.00 30.12,33.83 30.46,32.70 31.01,31.67 31.76,30.76 32.67,30.01 33.70,29.46 34.83,29.12 36.00,29.00 37.17,29.12 38.30,29.46 39.33,30.01 40.24,30.76 40.99,31.67 41.54,32.70 41.88,33.83 42.00,35.00"/>
+            <polyline points="51.00,35.00 50.71,37.93 49.86,40.74 48.47,43.33 46.61,45.61 44.33,47.47 41.74,48.86 38.93,49.71 36.00,50.00 33.07,49.71 30.26,48.86 27.67,47.47 25.39,45.61 23.53,43.33 22.14,40.74 21.29,37.93 21.00,35.00 21.29,32.07 22.14,29.26 23.53,26.67 25.39,24.39 27.67,22.53 30.26,21.14 33.07,20.29 36.00,20.00 38.93,20.29 41.74,21.14 44.33,22.53 46.61,24.39 48.47,26.67 49.86,29.26 50.71,32.07 51.00,35.00"/>
+            <polyline points="61.00,35.00 60.52,39.88 59.10,44.57 56.79,48.89 53.68,52.68 49.89,55.79 45.57,58.10 40.88,59.52 36.00,60.00 31.12,59.52 26.43,58.10 22.11,55.79 18.32,52.68 15.21,48.89 12.90,44.57 11.48,39.88 11.00,35.00 11.48,30.12 12.90,25.43 15.21,21.11 18.32,17.32 22.11,14.21 26.43,11.90 31.12,10.48 36.00,10.00 40.88,10.48 45.57,11.90 49.89,14.21 53.68,17.32 56.79,21.11 59.10,25.43 60.52,30.12 61.00,35.00"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+        <div><h3>Energy Practices</h3><p>Explore Reiki and other energy practices that may be included in a session.</p></div>
+      </li>
+      <li class="about-practice">
+        <div class="about-practice-icon" aria-hidden="true">
+          <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="10,49 10,22 34,13 34,51 10,60 10,49"/>
+            <polyline points="47,8 47,40"/>
+            <polyline points="47,40 54,48 47,57 40,48 47,40"/>
+            <polyline points="58,29 58,37"/>
+            <polyline points="54,33 62,33"/>
+          </svg>
+          <div class="about-practice-lottie"></div>
+        </div>
+        <div><h3>Intuitive Experiences</h3><p>Bring a question to reflect on through oracle cards, pendulum work, or another spiritual practice.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
 <section class="quote-section"><div class="container fade"><div class="quote-text">“You don't need to become someone else to begin <em>understanding who you are.</em>”</div></div></section>
 <section class="about-section"><div class="container personal-note"><div class="fade"><h2>There is space for your story here.</h2></div><div class="note-paper fade"><p>Whether you're exploring a pattern that keeps showing up, curious about a spiritual practice, or simply looking for a moment of reflection, you don't need to know exactly where to start.</p><p>Take your time getting to know the work. Browse the sessions or reach out with a question. The next step can be a small one.</p><div class="signature">Carrie</div></div></div></section>
 <section class="cta-block"><div class="container fade"><h2>Let's begin with a conversation.</h2><p>Tell Carrie a little about what you're looking for. Use the contact form to ask about her services and current availability.</p><a class="button" href="/contact/" rel="noopener" target="_blank">Contact Carrie</a></div></section>
@@ -151,6 +290,68 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
         });
       }, { threshold: .12 });
       storyBlocks.forEach(element => storyObserver.observe(element));
+    }
+  }
+</script>
+<script>
+  {
+    const practices = document.querySelector('#practices');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+    function drawPractice(icon) {
+      const container = icon.querySelector('.about-practice-lottie');
+      const shapes = Array.from(icon.querySelectorAll('polyline'), line => {
+        const vertices = Array.from(line.points, point => [point.x, point.y]);
+        const handles = vertices.map(() => [0, 0]);
+        return { ty: 'sh', ks: { a: 0, k: { i: handles, o: handles, v: vertices, c: false } } };
+      });
+      shapes.push(
+        { ty: 'st', c: { a: 0, k: [1, .859, .514, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.7 }, lc: 2, lj: 2 },
+        { ty: 'tm', s: { a: 0, k: 0 }, e: { a: 1, k: [
+          { t: 0, s: [0], e: [100], o: { x: [.24], y: [0] }, i: { x: [.4], y: [1] } },
+          { t: 56, s: [100] }
+        ] }, o: { a: 0, k: 0 }, m: 1 }
+      );
+      const animation = window.lottie.loadAnimation({
+        container,
+        renderer: 'svg',
+        loop: false,
+        autoplay: false,
+        animationData: {
+          v: '5.13.0', fr: 60, ip: 0, op: 64, w: 72, h: 72, assets: [],
+          layers: [{
+            ty: 4, ind: 1, ip: 0, op: 64, st: 0, sr: 1,
+            ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [0, 0, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
+            shapes
+          }]
+        }
+      });
+      animation.addEventListener('DOMLoaded', () => {
+        icon.classList.add('has-lottie');
+        if (motion.matches) animation.goToAndPlay(0, true);
+        else animation.goToAndStop(63, true);
+      });
+      icon.closest('.about-practice').addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch' && motion.matches && animation.isPaused) {
+          animation.goToAndPlay(0, true);
+        }
+      });
+    }
+
+    if (motion.matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        const player = document.createElement('script');
+        player.src = '/assets/vendor/lottie-light-5.13.0.min.js';
+        player.onload = () => {
+          if (motion.matches && window.lottie) {
+            practices.querySelectorAll('.about-practice-icon').forEach(drawPractice);
+          }
+        };
+        document.head.append(player);
+      }, { threshold: .2 });
+      observer.observe(practices);
     }
   }
 </script>
