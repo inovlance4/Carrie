@@ -225,6 +225,73 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     .about-letter-inner { grid-template-columns: 1fr; }
   }
 </style>
+<style>
+  .about-conversation {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #edf3ee;
+    color: #073526;
+    border-block: 1px solid #d9be78;
+    padding-block: clamp(54px, 6.5vw, 100px);
+  }
+  .about-conversation-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(185px, .38fr);
+    align-items: center;
+    gap: clamp(24px, 6vw, 90px);
+  }
+  .about-conversation h2 {
+    margin: 0;
+    max-width: 21ch;
+    color: #073526;
+    font: normal clamp(36px, 4.8vw, 68px)/1.08 Georgia, serif;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .about-conversation p {
+    margin: 18px 0 0;
+    max-width: 46ch;
+    color: #2e4b40;
+    line-height: 1.65;
+  }
+  .about-conversation-actions {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+  }
+  .about-conversation-secondary {
+    color: #073526;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    padding-block: 4px;
+  }
+  .about-conversation a:focus-visible {
+    outline: 2px solid #073526;
+    outline-offset: 4px;
+  }
+  .about-conversation .about-conversation-art {
+    position: absolute;
+    z-index: -1;
+    inset: 50% -25px auto auto;
+    transform: translateY(-50%);
+    width: clamp(180px, 26vw, 420px);
+    background: transparent;
+    opacity: .17;
+    pointer-events: none;
+  }
+  .about-conversation-art svg { filter: brightness(.56); }
+  @media (max-width: 720px) {
+    .about-conversation-inner { grid-template-columns: 1fr; }
+    .about-conversation .about-conversation-art {
+      inset: auto -42px -38px auto;
+      transform: none;
+      opacity: .12;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -323,7 +390,28 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     </div>
   </div>
 </section>
-<section class="cta-block"><div class="container fade"><h2>Let's begin with a conversation.</h2><p>Tell Carrie a little about what you're looking for. Use the contact form to ask about her services and current availability.</p><a class="button" href="/contact/" rel="noopener" target="_blank">Contact Carrie</a></div></section>
+<section class="about-conversation" id="start-a-conversation" aria-labelledby="about-conversation-title">
+  <div class="about-practice-icon about-conversation-art" aria-hidden="true">
+    <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <polyline points="16,9 45,9 50,11 53,15 53,30 50,34 45,36 23,36 12,44 14,36 10,34 7,30 7,15 10,11 16,9"/>
+      <polyline points="17,19 43,19"/>
+      <polyline points="17,26 35,26"/>
+      <polyline points="57,29 62,30 66,34 67,39 67,50 64,54 59,56 61,64 50,56 34,56 29,53 26,48 26,41"/>
+      <polyline points="37,45 57,45"/>
+    </svg>
+    <div class="about-practice-lottie"></div>
+  </div>
+  <div class="about-conversation-inner">
+    <div>
+      <h2 id="about-conversation-title">Let's begin with a conversation.</h2>
+      <p>Tell Carrie a little about what you're looking for. Use the contact form to ask about her services and current availability.</p>
+    </div>
+    <div class="about-conversation-actions">
+      <a class="about-practices-link" href="/contact/" rel="noopener" target="_blank">Contact Carrie</a>
+      <a class="about-conversation-secondary" href="/booking/" rel="noopener" target="_blank">Book a discovery call</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="footer-logo-link" href="/" aria-label="Soul Journey Healing home" rel="noopener" target="_blank"><img class="footer-new-logo" src="/assets/soul-journey-logo.webp" alt="" width="192" height="62"></a><p>Personal exploration, spiritual reflection, and one-to-one experiences. Montgomery, Texas.</p></div><div class="footer-nav-panel">
   <nav class="footer-navigation" aria-label="Footer navigation">
@@ -410,7 +498,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 </script>
 <script>
   {
-    const illustrationSections = document.querySelectorAll('#practices, #a-note-from-carrie');
+    const illustrationSections = document.querySelectorAll('#practices, #a-note-from-carrie, #start-a-conversation');
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
     function drawIllustration(icon) {
@@ -468,7 +556,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
       }
       animation.addEventListener('DOMLoaded', playIllustration);
       animation.addEventListener('complete', () => icon.classList.remove('has-lottie'));
-      icon.closest('.about-practice, .about-letter-note').addEventListener('pointerenter', event => {
+      icon.closest('.about-practice, .about-letter-note')?.addEventListener('pointerenter', event => {
         if (event.pointerType !== 'touch' && animation.isLoaded && animation.isPaused) {
           playIllustration();
         }
