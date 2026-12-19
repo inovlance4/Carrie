@@ -90,6 +90,14 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     margin: 20px 0 28px;
     color: #334c40;
   }
+  .about-practices-intro {
+    align-self: center;
+    text-align: center;
+  }
+  .about-practices-intro h2,
+  .about-practices-intro p {
+    margin-inline: auto;
+  }
   .about-practices-link {
     display: inline-block;
     padding: 13px 20px;
@@ -200,8 +208,8 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
         <div class="about-practice-icon" aria-hidden="true">
           <svg class="about-practice-static" viewBox="0 0 72 72" width="72" height="72" fill="none" stroke="#FBDB83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
             <polyline points="10,49 10,22 34,13 34,51 10,60 10,49"/>
-            <polyline points="47,8 47,40"/>
-            <polyline points="47,40 54,48 47,57 40,48 47,40"/>
+            <polyline points="22,28 27,33 22,39 17,34 22,28"/>
+            <polyline data-swing points="47,8 47,40 54,48 47,57 40,48 47,40"/>
             <polyline points="58,29 58,37"/>
             <polyline points="54,33 62,33"/>
           </svg>
@@ -300,27 +308,41 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
 
     function drawPractice(icon) {
       const container = icon.querySelector('.about-practice-lottie');
-      const shapes = Array.from(icon.querySelectorAll('polyline'), line => {
+      const shapes = Array.from(icon.querySelectorAll('polyline'), (line, index) => {
         const vertices = Array.from(line.points, point => [point.x, point.y]);
         const handles = vertices.map(() => [0, 0]);
-        return { ty: 'sh', ks: { a: 0, k: { i: handles, o: handles, v: vertices, c: false } } };
+        const start = Math.min(index * 6, 30);
+        const swing = line.hasAttribute('data-swing');
+        const pivot = swing ? [47, 8] : [0, 0];
+        const easing = { o: { x: [.33], y: [0] }, i: { x: [.67], y: [1] } };
+
+        return { ty: 'gr', it: [
+          { ty: 'sh', ks: { a: 0, k: { i: handles, o: handles, v: vertices, c: false } } },
+          { ty: 'st', c: { a: 0, k: [1, .859, .514, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.7 }, lc: 2, lj: 2 },
+          { ty: 'tm', s: { a: 0, k: 0 }, e: { a: 1, k: [
+            { t: start, s: [0], e: [100], ...easing },
+            { t: start + 35, s: [100] }
+          ] }, o: { a: 0, k: 0 }, m: 1 },
+          { ty: 'tr', p: { a: 0, k: pivot }, a: { a: 0, k: pivot },
+            s: { a: 0, k: [100, 100] }, o: { a: 0, k: 100 },
+            r: swing ? { a: 1, k: [
+              { t: 0, s: [-11], e: [10], ...easing },
+              { t: 35, s: [10], e: [-5], ...easing },
+              { t: 55, s: [-5], e: [0], ...easing },
+              { t: 73, s: [0] }
+            ] } : { a: 0, k: 0 }
+          }
+        ] };
       });
-      shapes.push(
-        { ty: 'st', c: { a: 0, k: [1, .859, .514, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.7 }, lc: 2, lj: 2 },
-        { ty: 'tm', s: { a: 0, k: 0 }, e: { a: 1, k: [
-          { t: 0, s: [0], e: [100], o: { x: [.24], y: [0] }, i: { x: [.4], y: [1] } },
-          { t: 56, s: [100] }
-        ] }, o: { a: 0, k: 0 }, m: 1 }
-      );
       const animation = window.lottie.loadAnimation({
         container,
         renderer: 'svg',
         loop: false,
         autoplay: false,
         animationData: {
-          v: '5.13.0', fr: 60, ip: 0, op: 64, w: 72, h: 72, assets: [],
+          v: '5.13.0', fr: 60, ip: 0, op: 80, w: 72, h: 72, assets: [],
           layers: [{
-            ty: 4, ind: 1, ip: 0, op: 64, st: 0, sr: 1,
+            ty: 4, ind: 1, ip: 0, op: 80, st: 0, sr: 1,
             ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [0, 0, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
             shapes
           }]
@@ -329,7 +351,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
       animation.addEventListener('DOMLoaded', () => {
         icon.classList.add('has-lottie');
         if (motion.matches) animation.goToAndPlay(0, true);
-        else animation.goToAndStop(63, true);
+        else animation.goToAndStop(79, true);
       });
       icon.closest('.about-practice').addEventListener('pointerenter', event => {
         if (event.pointerType !== 'touch' && motion.matches && animation.isPaused) {
