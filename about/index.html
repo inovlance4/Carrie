@@ -505,6 +505,79 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     .personal-approach-photo { max-width: 510px; }
   }
 </style>
+<style>
+  @media (max-width: 830px) {
+    .about-intro-hero { background: #edf3ee; }
+    .about-intro-hero,
+    .about-personal-approach,
+    .about-expect,
+    .about-practices,
+    .about-letter,
+    .about-conversation,
+    #my-story {
+      padding-block: clamp(38px, 7.5vw, 62px);
+    }
+    .about-intro-inner,
+    .personal-approach-inner,
+    .about-expect-inner,
+    .about-practices-inner,
+    .about-letter-inner,
+    .about-conversation-inner,
+    #my-story .two-col {
+      width: min(100% - clamp(32px, 7vw, 48px), 680px);
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 38px);
+    }
+    .about-intro-inner {
+      grid-template-areas: "portrait" "intro";
+    }
+    .about-intro-portrait {
+      grid-area: portrait;
+      width: min(100%, 560px);
+      justify-self: center;
+    }
+    .about-intro-copy { grid-area: intro; }
+    .personal-approach-inner {
+      grid-template-areas: "portrait" "approach";
+    }
+    .personal-approach-photo {
+      grid-area: portrait;
+      width: min(100%, 560px);
+      max-width: none;
+      justify-self: center;
+    }
+    .personal-approach-copy { grid-area: approach; }
+    .about-intro-portrait img,
+    .personal-approach-photo { aspect-ratio: 5 / 4; }
+    .about-intro-portrait img { object-position: center 32%; }
+    .personal-approach-photo { object-position: center 44%; }
+    .about-intro-copy h1 { font-size: clamp(42px, 9vw, 72px); }
+    .about-conversation .about-conversation-art {
+      inset: auto -38px -30px auto;
+      transform: none;
+      opacity: .12;
+    }
+    .about-intro-actions a,
+    .about-conversation-actions a,
+    .about-letter a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+  @media (max-width: 400px) {
+    .about-letter-header,
+    .personal-approach-heading {
+      display: grid;
+      justify-items: start;
+      gap: 12px;
+    }
+    .personal-approach-heading .personal-approach-art { grid-row: 1; }
+    .about-expect-item summary { grid-template-columns: 48px minmax(0, 1fr) 18px; }
+    .about-expect-item .about-expect-icon { width: 48px; }
+    .about-expect-item p { padding-inline-start: 16px; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/" aria-current="page">Meet Carrie</a><a href="/sessions/">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
