@@ -53,13 +53,124 @@
     }
   }
 </style>
+<style>
+  .work-intro {
+    background: #edf3ee;
+    color: #073526;
+    padding-block: clamp(52px, 8vw, 108px);
+    border-bottom: 1px solid #cbd8ce;
+  }
+  .work-intro-inner {
+    width: min(100% - 42px, 1240px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: clamp(30px, 8vw, 108px);
+    align-items: center;
+  }
+  .work-intro h1 {
+    margin: 0;
+    max-width: 12ch;
+    color: #073526;
+    font-size: clamp(48px, 7.4vw, 105px);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .work-intro-copy p {
+    max-width: 44ch;
+    margin: 22px 0 0;
+    color: #2e4b40;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.65;
+  }
+  .work-intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 28px;
+  }
+  .work-intro-primary {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #073526;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+  .work-intro-primary:hover { background: #214c3d; color: #fff; }
+  .work-intro-secondary, .work-start a {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .work-intro :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .work-start {
+    padding: clamp(22px, 3.5vw, 44px);
+    background: #073526;
+    color: #fff;
+    border-bottom: 2px solid #fbdb83;
+  }
+  .work-start-heading { display: flex; gap: 14px; align-items: center; justify-content: space-between; }
+  .work-start h2 { font-size: clamp(28px, 3.2vw, 45px); line-height: 1.1; margin: 0; color: #fff; }
+  .work-start details { margin: 0; padding: 14px 0; border: 0; border-top: 1px solid #fbdb8360; background: transparent; }
+  .work-start summary { display: list-item; list-style: revert; color: #fbdb83; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .work-start details > summary::after { content: none; }
+  .work-start p { margin: 11px 0 8px; color: #edf3ee; line-height: 1.6; }
+  .work-start a { display: inline-block; padding-block: 4px; color: #fbdb83; }
+  .work-start-art { flex: 0 0 70px; position: relative; }
+  .work-start-art > svg { display: block; width: 100%; height: auto; }
+  .work-start-lottie { position: absolute; inset: 0; visibility: hidden; }
+  .work-start-art.is-drawing > svg { visibility: hidden; }
+  .work-start-art.is-drawing .work-start-lottie { visibility: visible; }
+  @media (prefers-reduced-motion: reduce) {
+    .work-start-art.is-drawing > svg { visibility: visible; }
+    .work-start-lottie { display: none; }
+  }
+  @media (max-width: 830px) {
+    .work-intro-inner { grid-template-columns: minmax(0, 1fr); max-width: 650px; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/" aria-current="page">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
 <div class="sessions-design">
 <main>
-<section class="sessions-hero"><div class="sessions-shell sessions-hero-grid"><div class="sessions-reveal"><h1>Work with Carrie</h1><p>Your experience deserves more than a standard formula. Explore thoughtful, personalized ways to reflect on subconscious beliefs, reconnect with yourself, and make space for what matters to you.</p><a href="#explore" class="sessions-button" rel="noopener" target="_blank">Explore the sessions </a> <a href="/about/" class="sessions-button sessions-outline" rel="noopener" target="_blank">Meet Carrie </a></div><div class="sessions-hero-visual sessions-reveal"><div class="sessions-halo"></div><div class="sessions-hero-note">The work begins with you.</div></div></div></section>
-<div class="sessions-reassurance"><div class="sessions-shell"><span>One-to-one guidance</span><span>Personalized experiences</span><span>Space to be heard</span></div></div>
+<section class="work-intro" id="work-with-carrie" aria-labelledby="work-intro-title">
+  <div class="work-intro-inner">
+    <div class="work-intro-copy">
+      <h1 id="work-intro-title">Work with Carrie</h1>
+      <p>One-to-one sessions for exploring familiar patterns, trying a guided spiritual practice, or reflecting on a question you’ve been carrying.</p>
+      <div class="work-intro-actions">
+        <a class="work-intro-primary" href="#explore" rel="noopener" target="_blank">Explore the sessions</a>
+        <a class="work-intro-secondary" href="/about/" rel="noopener" target="_blank">Meet Carrie</a>
+      </div>
+    </div>
+    <div class="work-start">
+      <div class="work-start-heading">
+        <h2>Where to start</h2>
+        <div class="work-start-art" aria-hidden="true">
+          <svg viewBox="0 0 80 64" width="80" height="64" fill="none" stroke="#fbdb83" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <polyline points="10,52 24,52 34,49 41,43 44,36 43,29 37,25 30,25 24,28 22,33 24,38 30,41 38,41 48,37 56,30 62,20 68,13"/>
+            <polyline points="68,13 70,10 73,11 74,14 72,17 69,17 67,15 68,13"/>
+          </svg>
+          <div class="work-start-lottie"></div>
+        </div>
+      </div>
+      <details open>
+        <summary>I have a session in mind</summary>
+        <p>Read what happens in that session, who might find it useful, and how to ask Carrie about it.</p>
+        <a href="#explore" rel="noopener" target="_blank">Compare the sessions</a>
+      </details>
+      <details>
+        <summary>I’m still deciding</summary>
+        <p>Tell Carrie what you’d like to explore and ask which session might be a good place to start.</p>
+        <a href="/booking/" rel="noopener" target="_blank">Book a discovery call</a>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section id="explore" class="sessions-overview sessions-shell"><div class="sessions-section-title sessions-reveal"><h2>Explore Carrie’s sessions</h2><p>Every offering below is guided by Carrie. Start with a short overview, then continue down the page for a fuller explanation of what each experience may involve. No need to decide everything today.</p></div><div class="sessions-cards"><a class="sessions-service-card" href="#coaching" rel="noopener" target="_blank"><h3>Life Coaching</h3><p>Reflect on familiar patterns, clarify what matters to you, and identify a next step.</p><div class="sessions-card-link">Explore the experience </div></a><a class="sessions-service-card" href="#soul" rel="noopener" target="_blank"><h3>Soul Journey Healing</h3><p>An individualized session that may bring together spiritual reflection, energy work, and personal insight.</p><div class="sessions-card-link">Explore the experience </div></a><a class="sessions-service-card" href="#activation" rel="noopener" target="_blank"><h3>Personalized Activation</h3><p>A tailored guided experience built around a personal intention or area of exploration.</p><div class="sessions-card-link">Explore the experience </div></a><a class="sessions-service-card" href="#reiki" rel="noopener" target="_blank"><h3>Reiki &amp; Energy Practices</h3><p>Explore Reiki and complementary energy modalities through a session adapted to you.</p><div class="sessions-card-link">Explore the experience </div></a><a class="sessions-service-card" href="#fire-ice" rel="noopener" target="_blank"><h3>Fire &amp; Ice Red Rose Reiki</h3><p>A specialty energy-work experience within her Reiki practice.</p><div class="sessions-card-link">Explore the experience </div></a><a class="sessions-service-card" href="#oracle" rel="noopener" target="_blank"><h3>Oracle Card Readings</h3><p>Choose from four oracle experiences, ranging from a short reflection to a more expansive guided reading.</p><div class="sessions-card-link">Explore the experience </div></a><a class="sessions-service-card" href="#pendulum" rel="noopener" target="_blank"><h3>Pendulum Healing</h3><p>A pendulum-based spiritual practice centered on intention and reflection.</p><div class="sessions-card-link">Explore the experience </div></a></div></section>
 <section class="sessions-statement"><div class="sessions-shell"><div><h2>Choosing a session that fits</h2></div><p>“I don't believe healing has to fit into one box. Every session is custom-calibrated to the individual.”</p></div></section>
 <section class="sessions-shell"><div class="sessions-details-intro"><h2>What to expect in each session</h2><p>Read more about the intentions behind each offering, what the experience can look like, and where it may fit into your journey. Each session is facilitated by Carrie Larson.</p></div><article class="sessions-service-detail" id="coaching"><div class="sessions-detail-art sessions-art-coaching"><span id="belief" style="position:absolute;top:0" aria-hidden="true"></span><div class="sessions-orb-ring sessions-ring1"></div><div class="sessions-orb-ring sessions-ring2"></div><span class="sessions-art-label">Life Coaching</span></div><div class="sessions-detail-copy"><h3>Life Coaching</h3><p class="sessions-lead">Space to explore your next chapter.</p><p>In a one-to-one conversation, Carrie helps you reflect on familiar patterns, clarify what matters to you, and identify a practical next step.</p><div class="sessions-detail-panels"><div><h4>What happens in the session?</h4><p>The planned format begins with discussing the situation or goal you want to explore, reflecting on possibilities, and identifying possible next steps. Carrie will confirm the actual format and boundaries with each client.</p></div><div><h4>Who might explore this?</h4><p>For people seeking reflective support as they think about changes, priorities, and personal goals.</p></div></div><div class="sessions-guide-row"><div><strong>Guided personally by Carrie Larson</strong><small>One-to-one, with the format and meeting platform agreed in advance.</small></div></div><a class="sessions-subtle-link" href="/contact/" rel="noopener" target="_blank">Ask Carrie about this experience </a></div></article><article class="sessions-service-detail" id="soul"><div class="sessions-detail-art sessions-art-soul"><div class="sessions-orb-ring sessions-ring1"></div><div class="sessions-orb-ring sessions-ring2"></div><span class="sessions-art-label">Soul Journey Healing</span></div><div class="sessions-detail-copy"><h3>Soul Journey Healing</h3><p class="sessions-lead">An experience shaped around you.</p><p>Soul Journey Healing is not a one-size-fits-all appointment. Carrie draws from her experience with energy practices, intuitive exploration, and reflective techniques in response to the person and intention in front of her.</p><div class="sessions-detail-panels"><div><h4>What happens in the session?</h4><p>You share what is on your mind and what you hope to explore. Carrie discusses a direction with you and may combine suitable approaches during the session. There is time for questions and reflection.</p></div><div><h4>Who might explore this?</h4><p>For those who want an open, individualized experience rather than choosing a specific modality in advance.</p></div></div><div class="sessions-guide-row"><div><strong>Guided personally by Carrie Larson</strong><small>One-to-one, with the format and meeting platform agreed in advance.</small></div></div><a class="sessions-subtle-link" href="/contact/" rel="noopener" target="_blank">Ask Carrie about this experience </a></div></article><article class="sessions-service-detail" id="activation"><div class="sessions-detail-art sessions-art-activation"><div class="sessions-orb-ring sessions-ring1"></div><div class="sessions-orb-ring sessions-ring2"></div><span class="sessions-art-label">Personalized Activation</span></div><div class="sessions-detail-copy"><h3>Personalized Activation</h3><p class="sessions-lead">A focused moment of intention and reconnection.</p><p>A Personalized Activation is a guided experience Carrie creates around the themes and intentions you bring. Depending on the session, it may include visualization, reflective prompts, and elements of her spiritual or energy-based practices.</p><div class="sessions-detail-panels"><div><h4>What happens in the session?</h4><p>Carrie begins by discussing your intention, guides you through the selected experience, and invites you to reflect on what you noticed and how you may carry that awareness forward.</p></div><div><h4>Who might explore this?</h4><p>For clients seeking a focused, intentional experience or wishing to explore a particular personal theme.</p></div></div><div class="sessions-guide-row"><div><strong>Guided personally by Carrie Larson</strong><small>One-to-one, with the format and meeting platform agreed in advance.</small></div></div><a class="sessions-subtle-link" href="/contact/" rel="noopener" target="_blank">Ask Carrie about this experience </a></div></article><article class="sessions-service-detail" id="reiki"><div class="sessions-detail-art sessions-art-reiki"><div class="sessions-orb-ring sessions-ring1"></div><div class="sessions-orb-ring sessions-ring2"></div><span class="sessions-art-label">Reiki &amp; Energy Practices</span></div><div class="sessions-detail-copy"><h3>Reiki &amp; Energy Practices</h3><p class="sessions-lead">A gentle, reflective space for energy-based practice.</p><p>Carrie works with Reiki and other energy-oriented spiritual practices. Her experience includes Usui and Kundalini Reiki, alongside additional modalities she may draw on where appropriate. Rather than presenting every technique as a separate purchase, she discusses which approach might fit your intentions.</p><div class="sessions-detail-panels"><div><h4>What happens in the session?</h4><p>Carrie explains the format, discusses your preferences and boundaries, and leads the selected non-medical spiritual wellness practice. Sessions may include time for reflection and time to share observations afterward.</p></div><div><h4>Who might explore this?</h4><p>For people drawn to Reiki, contemplation, or spiritual wellness practices.</p></div></div><div class="sessions-guide-row"><div><strong>Guided personally by Carrie Larson</strong><small>One-to-one, with the format and meeting platform agreed in advance.</small></div></div><a class="sessions-subtle-link" href="/contact/" rel="noopener" target="_blank">Ask Carrie about this experience </a></div><details class="sessions-modalities"><summary>Explore the modalities Carrie may incorporate <span>+</span></summary><p>These are modalities and techniques Carrie has identified as part of her work. They are not all separate bookable services.</p><div class="sessions-chips"><span>Usui Reiki</span><span>Kundalini Reiki</span><span>Reiki Energy Healing</span><span>DNA Reiki</span><span>Diamond Reiki</span><span>Silver Violet Flame Reiki</span><span>Crystalline Reiki</span><span>Angel Reiki</span><span>Birth Trauma Reiki</span><span>Past Life Reiki</span><span>Chakra Healing Reiki</span><span>Reiki Activations, Rituals &amp; Ceremonies</span><span>Pendulum Chakra Healing</span><span>Quantum Clearing</span><span>Energetic Activations</span><span>Emotional Release Breathwork</span><span>Inner Child Work</span><span>Shadow Integration</span><span>Subconscious Healing</span><span>Paradigm Shifts</span><span>Goddess Within</span><span>Guided Visualization</span><span>Oracle Guidance</span><span>Trigger Shift Healing Symbol</span></div></details></article><article class="sessions-service-detail" id="fire-ice"><div class="sessions-detail-art sessions-art-fire-ice"><div class="sessions-orb-ring sessions-ring1"></div><div class="sessions-orb-ring sessions-ring2"></div><span class="sessions-art-label">Fire &amp; Ice Red Rose Reiki</span></div><div class="sessions-detail-copy"><h3>Fire &amp; Ice Red Rose Reiki</h3><p class="sessions-lead">A distinctive Reiki-based offering.</p><p>Fire &amp; Ice Red Rose Reiki is listed among Carrie’s specialty Reiki offerings. Its specific sequence, format, and intended focus should be explained by Carrie before a client books, rather than guessed from the name.</p><div class="sessions-detail-panels"><div><h4>What happens in the session?</h4><p>Before the session, Carrie will clarify what this particular practice includes, how it differs from her general Reiki sessions, and whether it suits your preferences.</p></div><div><h4>Who might explore this?</h4><p>For clients interested in this specific Reiki modality who want to learn directly from Carrie how she practices it.</p></div></div><div class="sessions-guide-row"><div><strong>Guided personally by Carrie Larson</strong><small>One-to-one, with the format and meeting platform agreed in advance.</small></div></div><a class="sessions-subtle-link" href="/contact/" rel="noopener" target="_blank">Ask Carrie about this experience </a></div></article><article class="sessions-service-detail" id="oracle"><div class="sessions-detail-art sessions-art-oracle"><div class="sessions-orb-ring sessions-ring1"></div><div class="sessions-orb-ring sessions-ring2"></div><span class="sessions-art-label">Oracle Card Readings</span></div><div class="sessions-detail-copy"><h3>Oracle Card Readings</h3><p class="sessions-lead">Symbolism, perspective, and space to reflect.</p><p>Oracle readings use card symbolism and interpretation to spark reflection. Carrie guides you through the imagery and themes that arise, inviting you to consider what feels meaningful in your circumstances. These readings are not guarantees about future events.</p><div class="sessions-detail-panels"><div><h4>What happens in the session?</h4><p>You may bring a question or simply an open mind. Carrie introduces the chosen reading, explores the cards and their symbolism with you, and gives you space to interpret what resonates.</p></div><div><h4>Who might explore this?</h4><p>For people seeking a reflective perspective on personal questions, transitions, or inner themes.</p></div></div><div class="sessions-guide-row"><div><strong>Guided personally by Carrie Larson</strong><small>One-to-one, with the format and meeting platform agreed in advance.</small></div></div></div>
@@ -130,6 +241,47 @@
         row.style.removeProperty('--session-light-y');
       });
     });
+  }
+</script>
+<script>
+  {
+    const art = document.querySelector('.work-start-art');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (art && motion.matches) {
+      const player = document.createElement('script');
+      player.src = '/assets/vendor/lottie-light-5.13.0.min.js';
+      player.onload = () => {
+        if (!motion.matches || !window.lottie) return;
+        const paths = Array.from(art.querySelectorAll('polyline'), line => {
+          const vertices = Array.from(line.points, point => [point.x, point.y]);
+          return { ty: 'sh', ks: { a: 0, k: {
+            i: vertices.map(() => [0, 0]), o: vertices.map(() => [0, 0]), v: vertices, c: false
+          } } };
+        });
+        paths.push(
+          { ty: 'st', c: { a: 0, k: [1,.859,.514,1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.5 }, lc: 2, lj: 2 },
+          { ty: 'tm', s: { a: 0, k: 0 }, e: { a: 1, k: [
+            { t: 0, s: [0], e: [100], o: { x: [.25], y: [0] }, i: { x: [.55], y: [1] } },
+            { t: 72, s: [100] }
+          ] }, o: { a: 0, k: 0 }, m: 2 }
+        );
+        const animation = window.lottie.loadAnimation({
+          container: art.querySelector('.work-start-lottie'), renderer: 'svg', loop: false, autoplay: false,
+          animationData: { v: '5.13.0', fr: 60, ip: 0, op: 78, w: 80, h: 64, assets: [], layers: [{
+            ty: 4, ind: 1, ip: 0, op: 78, st: 0, sr: 1,
+            ks: { o: { a: 0, k: 100 }, p: { a: 0, k: [0,0,0] }, a: { a: 0, k: [0,0,0] }, s: { a: 0, k: [100,100,100] }, r: { a: 0, k: 0 } },
+            shapes: paths
+          }] }
+        });
+        animation.addEventListener('DOMLoaded', () => {
+          if (!motion.matches) return;
+          art.classList.add('is-drawing');
+          animation.goToAndPlay(0, true);
+        });
+        animation.addEventListener('complete', () => art.classList.remove('is-drawing'));
+      };
+      document.head.append(player);
+    }
   }
 </script>
 </body>
