@@ -29,6 +29,29 @@
 @media(max-width:550px){#oracle .oracle-reading-options{grid-column:1/-1}#oracle .oracle-reading-options .sessions-variants{grid-template-columns:1fr}}
 </style>
   <link rel="canonical" href="https://souljourneywithcarrie.com/sessions/">
+<style>
+  #explore .sessions-service-card {
+    position: relative;
+    border-radius: 4px;
+  }
+  #explore .sessions-service-card:focus-visible {
+    outline: 2px solid #073526;
+    outline-offset: 3px;
+  }
+  #explore .sessions-service-card:is(:hover, :focus-visible) {
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at var(--session-light-x, 70%) var(--session-light-y, 15%), rgba(255,255,255,.98), transparent 60%),
+      linear-gradient(114deg, rgba(237,243,238,.9), rgba(255,255,255,.65) 60%, rgba(251,219,131,.24)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.94), inset 0 0 0 1px rgba(7,53,38,.16), 0 5px 16px rgba(7,53,38,.09) !important;
+    backdrop-filter: blur(12px) saturate(130%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #explore .sessions-service-card {
+      transition: box-shadow .22s ease, border-color .22s ease !important;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/" aria-current="page">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -72,5 +95,41 @@
 </footer>
 </div>
 
+<script>
+  {
+    const sessionRows = document.querySelectorAll('#explore .sessions-service-card');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+    if (motion.matches && 'IntersectionObserver' in window && 'animate' in Element.prototype) {
+      const revealRows = new IntersectionObserver((entries, observer) => {
+        let delay = 0;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          if (!motion.matches) return;
+          entry.target.animate(
+            [{ translate: '-18px 0', opacity: .18 }, { translate: '0 0', opacity: 1 }],
+            { duration: 480, delay, easing: 'cubic-bezier(.22,.7,.25,1)', fill: 'backwards' }
+          );
+          delay += 55;
+        });
+      }, { threshold: .2 });
+      sessionRows.forEach(row => revealRows.observe(row));
+    }
+
+    sessionRows.forEach(row => {
+      row.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || !motion.matches) return;
+        const bounds = row.getBoundingClientRect();
+        row.style.setProperty('--session-light-x', (event.clientX - bounds.left) + 'px');
+        row.style.setProperty('--session-light-y', (event.clientY - bounds.top) + 'px');
+      }, { passive: true });
+      row.addEventListener('pointerleave', () => {
+        row.style.removeProperty('--session-light-x');
+        row.style.removeProperty('--session-light-y');
+      });
+    });
+  }
+</script>
 </body>
 </html>
