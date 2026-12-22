@@ -426,6 +426,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     list-style: none;
     cursor: pointer;
   }
+  .about-expect-item summary::after { content: none; }
   .about-expect-item summary::-webkit-details-marker { display: none; }
   .about-expect-item summary:focus-visible { outline: 2px solid #fbdb83; outline-offset: -3px; }
   .about-expect-item[open], .about-expect-item summary:hover { background: #164537; }
@@ -687,6 +688,7 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
             <span class="about-practice-lottie"></span>
           </span>
           <span class="about-expect-label">Empowered</span>
+          <span class="about-expect-indicator" aria-hidden="true"></span>
         </summary>
         <p>We make room for your own perspective. You choose which ideas fit and what, if anything, you want to take into daily life.</p>
       </details>
