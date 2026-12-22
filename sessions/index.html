@@ -131,6 +131,77 @@
     .work-intro-inner { grid-template-columns: minmax(0, 1fr); max-width: 650px; }
   }
 </style>
+<style>
+  #work-with-carrie {
+    background: #073526;
+    color: #fff;
+    padding-block: clamp(28px, 5vw, 76px) 0;
+    border-bottom: 1px solid #cbd8ce;
+  }
+  #work-with-carrie .work-intro-inner {
+    width: min(100% - 48px, 1320px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    gap: clamp(24px, 5vw, 72px);
+  }
+  #work-with-carrie h1 { color: #fff; }
+  #work-with-carrie .work-intro-copy p { color: #edf3ee; }
+  #work-with-carrie .work-intro-primary { color: #073526; background: #fbdb83; }
+  #work-with-carrie .work-intro-primary:hover { color: #073526; background: #fff; }
+  #work-with-carrie .work-intro-secondary { color: #fff; text-decoration-color: #fbdb83; }
+  .work-intro-portrait {
+    min-width: 0;
+    margin: 0;
+    border-bottom: 2px solid #fbdb83;
+  }
+  .work-intro-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.17;
+    object-fit: cover;
+    object-position: 55% 47%;
+  }
+  .work-intro-portrait figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 12px 0;
+    color: #edf3ee;
+  }
+  .work-intro-portrait figcaption a { color: #fbdb83; text-decoration: underline; text-underline-offset: 5px; }
+  #work-with-carrie .work-start {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) repeat(2, minmax(0, 1fr));
+    gap: clamp(15px, 3vw, 42px);
+    padding: clamp(20px, 3vw, 35px) 0;
+    background: transparent;
+    border-top: 1px solid #fbdb8360;
+    border-bottom: 0;
+  }
+  #work-with-carrie .work-start-heading { align-self: start; }
+  #work-with-carrie .work-start h2 { font-size: clamp(25px, 2.8vw, 36px); }
+  #work-with-carrie .work-start details { padding-top: 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #work-with-carrie .work-intro-copy h1 { animation: work-intro-arrive .6s ease-out both; }
+    #work-with-carrie .work-intro-actions { animation: work-intro-arrive .62s .1s ease-out both; }
+    @keyframes work-intro-arrive {
+      from { opacity: .4; translate: 0 11px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+  @media (max-width: 830px) {
+    #work-with-carrie .work-intro-inner {
+      width: min(100% - 36px, 650px);
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .work-intro-portrait { grid-row: 1; }
+    #work-with-carrie .work-start { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    #work-with-carrie h1 { max-width: none; }
+  }
+</style>
 </head>
 <body>
 <div class="nav-shell"><nav class="nav wrap" aria-label="Main navigation"><a class="brand nav-brand" href="/" aria-label="Soul Journey Healing — Home"><img class="nav-logo" src="/assets/soul-journey-logo.webp" width="200" height="64" alt="Soul Journey Healing"><img class="nav-mobile-logo" src="/assets/mobile-heart-symbol.svg" width="72" height="72" alt="" aria-hidden="true"></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false" type="button">☰</button><div class="menu" id="menu"><div class="menu-left"><a href="/about/">Meet Carrie</a><a href="/sessions/" aria-current="page">Work With Me</a><a href="/approach/">My Approach</a></div><div class="menu-right"><a href="/academy/">Academy</a><a href="/free-resources/">Free Resources</a><a class="nav-contact" href="/contact/">Contact</a></div></div></nav></div>
@@ -143,9 +214,13 @@
       <p>One-to-one sessions for exploring familiar patterns, trying a guided spiritual practice, or reflecting on a question you’ve been carrying.</p>
       <div class="work-intro-actions">
         <a class="work-intro-primary" href="#explore" rel="noopener" target="_blank">Explore the sessions</a>
-        <a class="work-intro-secondary" href="/about/" rel="noopener" target="_blank">Meet Carrie</a>
+        <a class="work-intro-secondary" href="/booking/" rel="noopener" target="_blank">Book a discovery call</a>
       </div>
     </div>
+    <figure class="work-intro-portrait">
+      <img src="/assets/carrie-personal-approach-hd.webp" width="1086" height="1448" alt="Carrie Larson seated in a white suit" fetchpriority="high">
+      <figcaption><span>Carrie Larson</span><a href="/about/" rel="noopener" target="_blank">Meet Carrie</a></figcaption>
+    </figure>
     <div class="work-start">
       <div class="work-start-heading">
         <h2>Where to start</h2>
