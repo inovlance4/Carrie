@@ -426,14 +426,14 @@ main, footer{--about-ink:#213a32;--about-deep:#073526;--about-gold:#b99b62;--abo
     list-style: none;
     cursor: pointer;
   }
-  .about-expect-item summary::after { content: none; }
+  #what-to-expect .about-expect-item > summary::after { content: none; }
   .about-expect-item summary::-webkit-details-marker { display: none; }
   .about-expect-item summary:focus-visible { outline: 2px solid #fbdb83; outline-offset: -3px; }
   .about-expect-item[open], .about-expect-item summary:hover { background: #164537; }
   .about-expect-item .about-expect-icon { width: 56px; background: transparent; }
   .about-expect-label { color: #fbdb83; font: normal clamp(26px, 3vw, 37px)/1.12 Georgia, serif; }
   .about-expect-indicator::before { content: "+"; color: #fbdb83; font-size: 22px; }
-  .about-expect-item[open] .about-expect-indicator::before { content: none; }
+  .about-expect-item[open] .about-expect-indicator::before { content: "−"; }
   .about-expect-item p {
     padding: 0 clamp(12px, 3vw, 34px) 20px calc(56px + clamp(14px, 2vw, 24px) + clamp(10px, 2vw, 24px));
     margin: 0;
